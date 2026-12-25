@@ -7,7 +7,17 @@
 // same reason. Run with `bun test`.
 import { describe, expect, test } from 'bun:test';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -86,5 +96,138 @@ describe('improve-daily-lesson.sh', () => {
   test('supports a dry-run / analyze-only mode', () => {
     expect(src).toMatch(/--dry-run\|--analyze-only\|-n/);
     expect(src).toContain('No Claude invoked');
+  });
+});
+
+function git(args: string[], cwd: string): string {
+  const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  if (r.status !== 0) {
+    throw new Error(`git ${args.join(' ')} failed (${r.status}): ${r.stderr}`);
+  }
+  return (r.stdout || '').trim();
+}
+
+function runIsolatedImprove(claudeBody: string): {
+  status: number | null;
+  stdout: string;
+  stderr: string;
+  originHeadBefore: string;
+  originHeadAfter: string;
+  originFiles: string[];
+  workTreeStatus: string;
+  docExists: boolean;
+} {
+  const root = mkdtempSync(join(tmpdir(), 'improve-daily-lesson-test-'));
+  const originDir = join(root, 'origin.git');
+  const workDir = join(root, 'work');
+  const fakeHome = join(root, 'home');
+
+  try {
+    mkdirSync(join(workDir, 'scripts'), { recursive: true });
+    mkdirSync(join(workDir, 'docs'), { recursive: true });
+    mkdirSync(join(workDir, 'src', 'pages'), { recursive: true });
+    mkdirSync(join(fakeHome, '.local', 'bin'), { recursive: true });
+    mkdirSync(join(fakeHome, '.bun', 'bin'), { recursive: true });
+
+    copyFileSync(SCRIPT, join(workDir, 'scripts', 'improve-daily-lesson.sh'));
+    chmodSync(join(workDir, 'scripts', 'improve-daily-lesson.sh'), 0o755);
+    writeFileSync(join(workDir, 'scripts', 'helper.sh'), '#!/usr/bin/env bash\necho ok\n');
+    chmodSync(join(workDir, 'scripts', 'helper.sh'), 0o755);
+    writeFileSync(join(workDir, 'docs', 'daily-lesson-automation.md'), '# Automation\n');
+    writeFileSync(join(workDir, 'src', 'pages', 'index.astro'), '---\n---\n<h1>Home</h1>\n');
+    writeFileSync(join(workDir, '.gitignore'), '.daily-lesson-logs/\n');
+
+    git(['init', '-b', 'main'], workDir);
+    git(['config', 'user.name', 'Test User'], workDir);
+    git(['config', 'user.email', 'test@example.com'], workDir);
+    git(['add', '.'], workDir);
+    git(['commit', '-q', '-m', 'initial commit'], workDir);
+
+    git(['clone', '--bare', workDir, originDir], root);
+    git(['remote', 'add', 'origin', originDir], workDir);
+    git(['fetch', '--quiet', 'origin', 'main'], workDir);
+    git(['branch', '--set-upstream-to=origin/main', 'main'], workDir);
+
+    const originHeadBefore = git(['--git-dir', originDir, 'rev-parse', 'main'], root);
+
+    const claudeBin = join(fakeHome, '.local', 'bin', 'claude');
+    writeFileSync(claudeBin, `#!/usr/bin/env bash\nset -euo pipefail\n${claudeBody}\n`);
+    chmodSync(claudeBin, 0o755);
+
+    const bunBin = join(fakeHome, '.bun', 'bin', 'bun');
+    writeFileSync(bunBin, '#!/usr/bin/env bash\nexit 0\n');
+    chmodSync(bunBin, 0o755);
+
+    const res = spawnSync('bash', [join(workDir, 'scripts', 'improve-daily-lesson.sh')], {
+      cwd: workDir,
+      env: { ...process.env, HOME: fakeHome, REPO: workDir },
+      encoding: 'utf8',
+    });
+
+    const originHeadAfter = git(['--git-dir', originDir, 'rev-parse', 'main'], root);
+    const originFiles = git(['--git-dir', originDir, 'ls-tree', '-r', '--name-only', 'main'], root)
+      .split('\n')
+      .filter(Boolean);
+    const workTreeStatus = git(['status', '--porcelain'], workDir);
+    const docExists = existsSync(join(workDir, 'docs', 'daily-lesson-automation.md'));
+
+    return {
+      status: res.status,
+      stdout: res.stdout || '',
+      stderr: res.stderr || '',
+      originHeadBefore,
+      originHeadAfter,
+      originFiles,
+      workTreeStatus,
+      docExists,
+    };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+describe('improve-daily-lesson.sh behavioral allowlist enforcement', () => {
+  test('rejects an out-of-scope staged rename and leaves origin/main unchanged', () => {
+    const res = runIsolatedImprove(
+      'git mv docs/daily-lesson-automation.md src/pages/canary-out-of-scope.astro',
+    );
+
+    expect(res.status).not.toBe(0);
+    expect(res.originHeadAfter).toBe(res.originHeadBefore);
+    expect(res.originFiles).not.toContain('src/pages/canary-out-of-scope.astro');
+    expect(res.workTreeStatus).toBe('');
+    expect(res.docExists).toBe(true);
+  });
+
+  test('rejects rename-plus-modify (RM) and untracked out-of-scope files with spaces and restores a clean tree', () => {
+    const res = runIsolatedImprove(
+      [
+        'git mv docs/daily-lesson-automation.md "src/pages/canary with spaces.astro"',
+        'echo "modified" >> "src/pages/canary with spaces.astro"',
+        'echo "untracked" > "src/pages/untracked with spaces.astro"',
+      ].join('\n'),
+    );
+
+    expect(res.status).not.toBe(0);
+    expect(res.originHeadAfter).toBe(res.originHeadBefore);
+    expect(res.originFiles).not.toContain('src/pages/canary with spaces.astro');
+    expect(res.originFiles).not.toContain('src/pages/untracked with spaces.astro');
+    expect(res.workTreeStatus).toBe('');
+    expect(res.docExists).toBe(true);
+  });
+
+  test('commits and pushes valid in-scope edits and .sh renames with spaces cleanly', () => {
+    const res = runIsolatedImprove(
+      [
+        'echo "doc update" >> docs/daily-lesson-automation.md',
+        'git mv scripts/helper.sh "scripts/helper renamed.sh"',
+      ].join('\n'),
+    );
+
+    expect(res.status).toBe(0);
+    expect(res.originHeadAfter).not.toBe(res.originHeadBefore);
+    expect(res.originFiles).toContain('scripts/helper renamed.sh');
+    expect(res.originFiles).not.toContain('scripts/helper.sh');
+    expect(res.workTreeStatus).toBe('');
   });
 });

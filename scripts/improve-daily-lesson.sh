@@ -181,7 +181,7 @@ dump_status() { git status --porcelain | tee -a "$LOG" >&2 || true; }
 restore_clean_tree() {
   log "restoring working tree to clean start state (discarding this run's changes)"
   git reset -q --hard HEAD >>"$LOG" 2>&1 || true
-  git clean -fdq -- scripts docs >>"$LOG" 2>&1 || true
+  git clean -fdq >>"$LOG" 2>&1 || true
 }
 
 # ---------------------------------------------------------------------------
@@ -270,19 +270,51 @@ build_evidence_digest() ( set +e -u +o pipefail
 # TypeScript/Astro/MDX file changed -- we never trigger the full content/OG
 # rebuild from here because this job never edits content.
 # ---------------------------------------------------------------------------
-changed_files() { git status --porcelain | awk '{print $2}'; }
+# Emit every affected path (NUL-delimited) from `git status --porcelain=v1 -z`.
+# For renames (R) and copies (C), emit both the destination path in the first
+# record and the source path from the following NUL-delimited record so
+# allowlist checks and scoped validation inspect both without splitting spaces.
+changed_files() {
+  local entry xy path orig
+  while IFS= read -r -d '' entry; do
+    xy="${entry:0:2}"
+    path="${entry:3}"
+    printf '%s\0' "$path"
+    case "$xy" in
+      *R*|*C*)
+        if IFS= read -r -d '' orig; then
+          printf '%s\0' "$orig"
+        fi
+        ;;
+    esac
+  done < <(git status --porcelain=v1 -z -uall)
+}
+
+# Read NUL-delimited paths from stdin and print any that fall outside ALLOW_RE.
+find_out_of_scope() {
+  local path
+  while IFS= read -r -d '' path; do
+    [ -n "$path" ] || continue
+    if [[ ! "$path" =~ $ALLOW_RE ]]; then
+      printf '%s\n' "$path"
+    fi
+  done
+}
 
 run_scoped_validation() {
-  local files rc=0 need_ts=0 f
-  files="$(changed_files)"
+  local rc=0 need_ts=0 f
   log "scoped validation over changed files:"
-  printf '%s\n' "$files" | sed 's/^/  /' | tee -a "$LOG" >&2
 
   # 1. bash -n on every changed shell script (mandatory gate).
-  while IFS= read -r f; do
+  while IFS= read -r -d '' f; do
     [ -n "$f" ] || continue
+    printf '  %s\n' "$f" | tee -a "$LOG" >&2
     case "$f" in
       *.sh)
+        if [ ! -f "$f" ]; then
+          log "  skipping bash -n on deleted/moved $f"
+          continue
+        fi
         log "  bash -n $f"
         if ! bash -n "$f" >>"$LOG" 2>&1; then
           log "  bash -n FAILED on $f"
@@ -295,7 +327,7 @@ run_scoped_validation() {
         ;;
       *.ts|*.tsx|*.astro|*.mdx|*.mts|*.cts) need_ts=1 ;;
     esac
-  done <<<"$files"
+  done < <(changed_files)
 
   # 2. Type/content check only if a TS/Astro/MDX file changed.
   if [ "$need_ts" -eq 1 ]; then
@@ -472,7 +504,7 @@ fi
 # Enforce the allowlist BEFORE any validation/commit. Out-of-scope edits abort
 # the run and the tree is restored to its known-clean start (safe: clean start
 # was asserted), so nothing is stranded for the next builder run.
-OUT_OF_SCOPE="$(changed_files | grep -vE "$ALLOW_RE" || true)"
+OUT_OF_SCOPE="$(changed_files | find_out_of_scope)"
 if [ -n "$OUT_OF_SCOPE" ]; then
   log "session changed files OUTSIDE the allowlist (scripts/, docs/):"
   printf '%s\n' "$OUT_OF_SCOPE" | sed 's/^/  /' | tee -a "$LOG" >&2
@@ -497,7 +529,7 @@ while true; do
   run_claude "$REPAIR_TIMEOUT" "repair#$attempt" "$REPAIR_PROMPT" \
     || log "repair session returned non-zero; re-validating anyway"
   # A repair could wander out of scope; re-check the allowlist.
-  OUT_OF_SCOPE="$(changed_files | grep -vE "$ALLOW_RE" || true)"
+  OUT_OF_SCOPE="$(changed_files | find_out_of_scope)"
   if [ -n "$OUT_OF_SCOPE" ]; then
     log "repair introduced out-of-scope changes:"
     printf '%s\n' "$OUT_OF_SCOPE" | sed 's/^/  /' | tee -a "$LOG" >&2
@@ -506,12 +538,21 @@ while true; do
   fi
 done
 
-# Green and in-scope. Stage ONLY the allowlist, then commit.
-git add scripts docs
+# Green and in-scope. Reset the index first so pre-staged out-of-scope entries
+# cannot survive, stage ONLY the allowlist, verify staged paths, then commit.
+git reset -q
+git add -- scripts docs
 if git diff --cached --quiet; then
   log "validation green but nothing staged within allowlist; nothing to commit"
   restore_clean_tree
   exit 0
+fi
+STAGED_OUT_OF_SCOPE="$(git diff --cached --name-only -z --no-renames | find_out_of_scope)"
+if [ -n "$STAGED_OUT_OF_SCOPE" ]; then
+  log "staged files OUTSIDE the allowlist (scripts/, docs/):"
+  printf '%s\n' "$STAGED_OUT_OF_SCOPE" | sed 's/^/  /' | tee -a "$LOG" >&2
+  restore_clean_tree
+  fail "refusing to commit out-of-scope staged changes; tree restored to clean start"
 fi
 git commit -q \
   -m "chore(daily-lesson): improve autonomous execution system" \
