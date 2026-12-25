@@ -343,7 +343,7 @@ export function SatisficingLab({
             <text x={PAD_L + PLOT_W} y={CH - 8} textAnchor="end" fontSize="8.5" fontWeight="700" fill="var(--color-ink-500)">
               {axisAspirationLabel}
             </text>
-            <text x={PAD_L} y={CH - 8} textAnchor="start" fontSize="7.5" fill="var(--color-ink-400)">
+            <text x={PAD_L} y={CH - 8} textAnchor="start" fontSize="7.5" fill="var(--color-ink-500)">
               0
             </text>
           </svg>
@@ -487,7 +487,7 @@ export function SatisficingLab({
           <button
             type="button"
             onClick={() => setDemoField(dealField(n, mulberry32((Math.random() * 2 ** 31) | 0)))}
-            className="rounded-pill border border-brand-500 bg-brand-500 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-brand-600 motion-reduce:transition-none"
+            className="rounded-pill border border-brand-600 bg-brand-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-brand-600 motion-reduce:transition-none"
           >
             {dealLabel}
           </button>
@@ -509,11 +509,11 @@ export function SatisficingLab({
                   'flex h-6 w-6 items-center justify-center rounded text-[0.55rem] font-semibold tabular-nums ring-1 ring-inset',
                   isChosen
                     ? demo.hit
-                      ? 'bg-brand-500 text-white ring-brand-600'
-                      : 'bg-accent-500 text-white ring-accent-600'
+                      ? 'bg-brand-600 text-white ring-brand-600'
+                      : 'bg-accent-600 text-white ring-accent-600'
                     : beforeStop
                       ? 'bg-ink-100 text-ink-500 ring-ink-200'
-                      : 'bg-surface text-ink-400 ring-ink-200',
+                      : 'bg-surface text-ink-500 ring-ink-200',
                   isBest && !isChosen ? 'ring-2 ring-accent-600' : '',
                 )}
                 title={isChosen ? acceptedLabel : isBest ? bestOptionTitle : beforeStop ? rejectedOptionTitle : unseenOptionTitle}

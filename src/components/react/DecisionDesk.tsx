@@ -317,7 +317,7 @@ export function DecisionDesk({
                   'rounded-pill px-3 py-1 text-xs font-semibold',
                   tween,
                   on
-                    ? 'bg-brand-500 text-white'
+                    ? 'bg-brand-600 text-white'
                     : 'bg-surface-sunken text-ink-600 hover:bg-ink-100',
                 )}
               >

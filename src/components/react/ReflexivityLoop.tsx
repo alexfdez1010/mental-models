@@ -410,7 +410,7 @@ export function ReflexivityLoop({
           aria-valuetext={`coupling ${couplingDisplay}`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-accent-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{couplingLowLabel}</span>
           <span>{couplingHighLabel}</span>
         </div>
@@ -433,7 +433,7 @@ export function ReflexivityLoop({
           aria-valuetext={`rumour ${shock}`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{shockLowLabel}</span>
           <span>{shockHighLabel}</span>
         </div>
@@ -445,7 +445,7 @@ export function ReflexivityLoop({
           type="button"
           onClick={fireShock}
           disabled={running}
-          className="brutal-btn bg-brand-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="brutal-btn bg-brand-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {shockButtonLabel}
         </button>
@@ -453,7 +453,7 @@ export function ReflexivityLoop({
           type="button"
           onClick={advance}
           disabled={running || !canStep}
-          className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {stepButtonLabel}
         </button>

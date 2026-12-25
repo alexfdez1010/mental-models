@@ -11,7 +11,7 @@ const fixtures = [
     "props": {
       "initialStrength": 0
     },
-    "sha256": "4cb19ab9be639aa4b8ad12c328e01e79b2aa875609a957e2d69c8e9eda4c17ad",
+    "sha256": "98edc790de3cb17127e956e426b4bc79a3412e6a7d7efc9cf0d6a678dec35ed6",
     "svgSha256": "26aec54ba491d224cbba2e01d3ac586b82ade84b81c28c34d1ab5e067c3632d5"
   },
   {
@@ -19,7 +19,7 @@ const fixtures = [
     "props": {
       "initialStrength": 150
     },
-    "sha256": "0b3a865932cf25b935d25b401fa78779ba5ee2762632b03f4dd3db6b984f66e4",
+    "sha256": "4c1ac2d3ae045025b06324facb86e7ae11d8582d18883287ce6b1698680a7509",
     "svgSha256": "26aec54ba491d224cbba2e01d3ac586b82ade84b81c28c34d1ab5e067c3632d5"
   },
   {
@@ -27,7 +27,7 @@ const fixtures = [
     "props": {
       "initialStrength": 300
     },
-    "sha256": "951567492ed710dbc6819ed1d3e2d9026751b04fb401b80263172f7b9e124149",
+    "sha256": "0246f43c212cf5a65646dd2e70fd1e7c78fe1cb13730977c3864ffdb0ceb278c",
     "svgSha256": "26aec54ba491d224cbba2e01d3ac586b82ade84b81c28c34d1ab5e067c3632d5"
   },
   {
@@ -57,7 +57,7 @@ const fixtures = [
       "readout": "Feedback weight {strength}; adopters {adopters}; A share {shareA} percent; B share {shareB} percent: {verdict}.",
       "initialStrength": 0
     },
-    "sha256": "0d7bfee47c891988f9202036c31d191a43abffae05344f835400ccac559ef1cb",
+    "sha256": "6ab37467dbea1e7fc8dd78dd41f479889af1cb0fa8ce4c39eef9fba39ce92c65",
     "svgSha256": "26aec54ba491d224cbba2e01d3ac586b82ade84b81c28c34d1ab5e067c3632d5"
   },
   {
@@ -87,7 +87,7 @@ const fixtures = [
       "readout": "Feedback weight {strength}; adopters {adopters}; A share {shareA} percent; B share {shareB} percent: {verdict}.",
       "initialStrength": 150
     },
-    "sha256": "e63d23010333b023910fd61c60e5d01d69bb6bd3f9c9aedf8437a0daf2c71192",
+    "sha256": "7dddd9f5e758e1044d981fe16a441b3a49946927192338cb4d5650c4aaa11fd4",
     "svgSha256": "26aec54ba491d224cbba2e01d3ac586b82ade84b81c28c34d1ab5e067c3632d5"
   },
   {
@@ -117,7 +117,7 @@ const fixtures = [
       "readout": "Feedback weight {strength}; adopters {adopters}; A share {shareA} percent; B share {shareB} percent: {verdict}.",
       "initialStrength": 300
     },
-    "sha256": "06afc8aec4c46e4839ccc7ef0b8f439c0fe1ed10cfed16d88b5f104bb4f0de25",
+    "sha256": "6ca520829e6c5acb7aa1c64d670ac3700abcb4843faa40362535a40c42a90fd1",
     "svgSha256": "26aec54ba491d224cbba2e01d3ac586b82ade84b81c28c34d1ab5e067c3632d5"
   }
 ];

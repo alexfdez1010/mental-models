@@ -85,7 +85,7 @@ export function CourseComplete({
               'grid h-10 w-10 shrink-0 place-items-center rounded-pill transition-all duration-300 motion-reduce:transition-none',
               isFinished
                 ? 'bg-brand-600 text-white scale-100'
-                : 'bg-ink-100 text-ink-400 scale-95',
+                : 'bg-ink-100 text-ink-500 scale-95',
             )}
           >
             {/* Check mark — same glyph throughout, just recolored when done. */}

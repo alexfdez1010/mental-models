@@ -232,7 +232,7 @@ export function ReframeLab({
                   <span
                     className={cx(
                       'text-xs font-medium leading-snug',
-                      isDropped ? 'text-ink-400 line-through' : 'text-ink-700',
+                      isDropped ? 'text-ink-500 line-through' : 'text-ink-700',
                     )}
                   >
                     {a.text}
@@ -247,7 +247,7 @@ export function ReframeLab({
             <button
               type="button"
               onClick={provoke}
-              className="brutal-btn w-full bg-accent-500 px-3 py-2 text-xs font-semibold text-white"
+              className="brutal-btn w-full bg-accent-600 px-3 py-2 text-xs font-semibold text-white"
             >
               {provokeLabel}
             </button>
@@ -257,7 +257,7 @@ export function ReframeLab({
                 <span className="rounded-pill bg-accent-100 px-2 py-0.5">{currentWord}</span>
               </p>
             ) : null}
-            <p className="mt-1.5 text-[0.6rem] font-medium leading-snug text-ink-400">
+            <p className="mt-1.5 text-[0.6rem] font-medium leading-snug text-ink-500">
               {provokeHint}
             </p>
           </div>
@@ -286,7 +286,7 @@ export function ReframeLab({
                   <span
                     className={cx(
                       'text-xs font-medium leading-snug',
-                      s.reachable ? 'text-ink-800' : 'text-ink-400',
+                      s.reachable ? 'text-ink-800' : 'text-ink-500',
                     )}
                   >
                     {s.reachable ? s.text : lockedLabel}
@@ -298,8 +298,8 @@ export function ReframeLab({
                         s.obvious
                           ? 'bg-ink-100 text-ink-500'
                           : s.viaProvocation
-                            ? 'bg-accent-500 text-white'
-                            : 'bg-brand-500 text-white',
+                            ? 'bg-accent-600 text-white'
+                            : 'bg-brand-600 text-white',
                       )}
                     >
                       {s.obvious ? obviousBadge : s.viaProvocation ? provokedBadge : newBadge}

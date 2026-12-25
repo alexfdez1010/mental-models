@@ -208,7 +208,7 @@ export function FirstPrinciplesBuilder({
                 <span
                   className={cx(
                     'max-w-full flex-none break-words font-display text-sm font-bold',
-                    on ? 'text-brand-700' : 'text-ink-400',
+                    on ? 'text-brand-700' : 'text-ink-500',
                   )}
                 >
                   {format(p.value)}

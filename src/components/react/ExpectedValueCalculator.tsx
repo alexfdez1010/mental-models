@@ -229,7 +229,7 @@ export function ExpectedValueCalculator({
                 >
                   {fmt(contrib, unit, unitPosition, locale)}
                 </span>
-                <span className="mt-1 block text-[0.65rem] text-ink-400 sm:hidden">
+                <span className="mt-1 block text-[0.65rem] text-ink-500 sm:hidden">
                   {probs[i]}% × {fmt(o.payoff, unit, unitPosition, locale)}
                 </span>
                 <div className="mt-1 h-1.5 w-full overflow-hidden rounded-pill bg-surface-sunken">

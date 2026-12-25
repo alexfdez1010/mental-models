@@ -465,7 +465,7 @@ export function WinnerCurseSim({
           type="button"
           onClick={() => run(1)}
           className={cx(
-            'rounded-pill border-2 border-ink-900 bg-brand-500 px-4 py-1.5 text-sm font-semibold text-white',
+            'rounded-pill border-2 border-ink-900 bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white',
             tween,
             'hover:bg-brand-600',
           )}
@@ -516,7 +516,7 @@ export function WinnerCurseSim({
             className={cx(
               'flex-1 rounded-pill border-2 border-ink-900 px-3 py-1.5 text-sm font-semibold',
               tween,
-              !shade ? 'bg-brand-500 text-white' : 'bg-surface text-ink-700 hover:bg-surface-sunken',
+              !shade ? 'bg-brand-600 text-white' : 'bg-surface text-ink-700 hover:bg-surface-sunken',
             )}
           >
             {shadeOffLabel}
@@ -528,7 +528,7 @@ export function WinnerCurseSim({
             className={cx(
               'flex-1 rounded-pill border-2 border-ink-900 px-3 py-1.5 text-sm font-semibold',
               tween,
-              shade ? 'bg-brand-500 text-white' : 'bg-surface text-ink-700 hover:bg-surface-sunken',
+              shade ? 'bg-brand-600 text-white' : 'bg-surface text-ink-700 hover:bg-surface-sunken',
             )}
           >
             {shadeOnLabel}

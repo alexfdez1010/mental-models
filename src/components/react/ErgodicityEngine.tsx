@@ -318,7 +318,7 @@ export function ErgodicityEngine({
                 strokeWidth="1"
                 strokeDasharray="3 4"
               />
-              <text x={PAD_L + 2} y={g.y - 2} fontSize="8" fill="var(--color-ink-400)">
+              <text x={PAD_L + 2} y={g.y - 2} fontSize="8" fill="var(--color-ink-500)">
                 {g.label}
               </text>
             </g>
@@ -350,7 +350,7 @@ export function ErgodicityEngine({
               y={H / 2}
               fontSize="11"
               textAnchor="middle"
-              fill="var(--color-ink-400)"
+              fill="var(--color-ink-500)"
             >
               {axisLabel}
             </text>
@@ -369,13 +369,13 @@ export function ErgodicityEngine({
       {/* Growth-rate chips (always visible, from the analytic formulas) */}
       <div className="mt-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-3">
         <div className="rounded-card border border-ink-100 bg-surface-sunken px-2 py-2">
-          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">ensemble / round</div>
+          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">ensemble / round</div>
           <div className="font-display text-sm font-semibold tabular-nums" style={{ color: colorEnsemble }}>
             {signed(eGrowthPct)}%
           </div>
         </div>
         <div className="rounded-card border border-ink-100 bg-surface-sunken px-2 py-2">
-          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">time-average / round</div>
+          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">time-average / round</div>
           <div
             className="font-display text-sm font-semibold tabular-nums"
             style={{ color: tGrowthPct >= 0 ? colorMedian : 'var(--color-brand-600)' }}
@@ -384,7 +384,7 @@ export function ErgodicityEngine({
           </div>
         </div>
         <div className="col-span-2 rounded-card border border-ink-100 bg-surface-sunken px-2 py-2 sm:col-span-1">
-          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">wiped out</div>
+          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">wiped out</div>
           <div className="font-display text-sm font-semibold tabular-nums text-ink-700">
             {result ? `${Math.round(result.wipedShare * 100)}%` : '—'}
           </div>
@@ -480,7 +480,7 @@ export function ErgodicityEngine({
           aria-valuetext={`staking ${betPct} percent of wealth each round`}
           className={cx(sliderCls, 'accent-accent-500')}
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{betLowLabel}</span>
           <span>{betHighLabel}</span>
         </div>
@@ -491,7 +491,7 @@ export function ErgodicityEngine({
         <button
           type="button"
           onClick={runSim}
-          className="brutal-btn bg-brand-500 px-4 py-2 font-display text-sm text-white"
+          className="brutal-btn bg-brand-600 px-4 py-2 font-display text-sm text-white"
         >
           {runLabel}
         </button>

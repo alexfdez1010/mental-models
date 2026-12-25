@@ -241,7 +241,7 @@ export function PipelineThroughput({
                     y={PAD_T + PLOT_H - 6}
                     textAnchor="middle"
                     fontSize="11"
-                    fill="var(--color-ink-400)"
+                    fill="var(--color-ink-500)"
                     aria-hidden
                   >
                     ░
@@ -314,7 +314,7 @@ export function PipelineThroughput({
           {pileupLabel}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="text-ink-400">
+          <span aria-hidden className="text-ink-500">
             ░
           </span>
           {starvedLabel}

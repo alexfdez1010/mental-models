@@ -115,25 +115,25 @@ export function MindMap({
           themeVariables: {
             fontFamily:
               "'Lexend Variable','Inter Variable',ui-sans-serif,system-ui,sans-serif",
-            primaryColor: '#ffedd5', // brand-100 — node fill
-            primaryBorderColor: '#ea580c', // brand-600 — node border
-            primaryTextColor: '#1c1917', // ink-900 — node text
-            lineColor: '#fb923c', // brand-400 — connectors
-            // Keep the per-branch section colours on a single orange ramp so the
-            // diagram reads as one family rather than mermaid's rainbow.
-            cScale0: '#fff7ed', // brand-50
-            cScale1: '#ffedd5', // brand-100
-            cScale2: '#fed7aa', // brand-200
-            cScale3: '#fdba74', // brand-300
-            cScale4: '#fb923c', // brand-400
-            cScale5: '#f97316', // brand-500
-            cScale6: '#ea580c', // brand-600
-            cScale7: '#c2410c', // brand-700
-            cScaleLabel0: '#1c1917',
-            cScaleLabel1: '#1c1917',
-            cScaleLabel2: '#1c1917',
-            cScaleLabel3: '#1c1917',
-            cScaleLabel4: '#ffffff',
+            primaryColor: '#faf0e6', // brand-100 — node fill
+            primaryBorderColor: '#9a5720', // brand-600 — node border
+            primaryTextColor: '#1a1714', // ink-900 — node text
+            lineColor: '#dca06a', // brand-400 — connectors
+            // Keep the per-branch section colours on a single calibrated amber ramp
+            // so the diagram reads as one family with >= 5.59:1 label contrast.
+            cScale0: '#fdf8f3', // brand-50
+            cScale1: '#faf0e6', // brand-100
+            cScale2: '#f3dcc4', // brand-200
+            cScale3: '#e9c19b', // brand-300
+            cScale4: '#dca06a', // brand-400
+            cScale5: '#9a5720', // brand-600
+            cScale6: '#854a1d', // brand-700
+            cScale7: '#79451f', // brand-800
+            cScaleLabel0: '#1a1714',
+            cScaleLabel1: '#1a1714',
+            cScaleLabel2: '#1a1714',
+            cScaleLabel3: '#1a1714',
+            cScaleLabel4: '#1a1714',
             cScaleLabel5: '#ffffff',
             cScaleLabel6: '#ffffff',
             cScaleLabel7: '#ffffff',

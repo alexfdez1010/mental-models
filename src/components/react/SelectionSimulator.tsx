@@ -287,7 +287,7 @@ export function SelectionSimulator({
         <button
           type="button"
           onClick={advance}
-          className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white"
+          className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white"
         >
           {advanceLabel}
         </button>

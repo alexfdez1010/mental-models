@@ -290,7 +290,7 @@ export function NicheOverlap({
             textAnchor="middle"
             fontSize="12"
             fontWeight="700"
-            fill={excluded ? 'var(--color-ink-400)' : colorB}
+            fill={excluded ? 'var(--color-ink-500)' : colorB}
             className={tween}
           >
             {excluded ? '✕' : 'B'}
@@ -386,7 +386,7 @@ export function NicheOverlap({
           aria-valuetext={`niche overlap ${overlapPct} percent`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{separationLowLabel}</span>
           <span>{separationHighLabel}</span>
         </div>

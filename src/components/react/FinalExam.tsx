@@ -436,7 +436,7 @@ export function FinalExam({
             )}
           </div>
           {!isLocked && (
-            <p className="mt-2 text-right text-xs text-ink-400">
+            <p className="mt-2 text-right text-xs text-ink-500">
               {selected.size === 0 ? selectHintLabel : lockWarningLabel}
             </p>
           )}

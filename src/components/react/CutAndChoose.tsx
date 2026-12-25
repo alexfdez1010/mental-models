@@ -204,7 +204,7 @@ export function CutAndChoose({
         </div>
 
         {/* Piece captions under the bar */}
-        <div className="mt-1 flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="mt-1 flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{pieceALabel}</span>
           <span>{pieceBLabel}</span>
         </div>
@@ -267,7 +267,7 @@ export function CutAndChoose({
           aria-valuetext={`left piece ${a} percent`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{pieceALabel}</span>
           <span>{pieceBLabel}</span>
         </div>

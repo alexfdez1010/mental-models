@@ -303,7 +303,7 @@ export function AuctionSandbox({
               'flex-1 rounded-pill border-2 border-ink-900 px-3 py-1.5 text-sm font-semibold',
               tween,
               rule === 'second'
-                ? 'bg-brand-500 text-white'
+                ? 'bg-brand-600 text-white'
                 : 'bg-surface text-ink-700 hover:bg-surface-sunken',
             )}
           >
@@ -317,7 +317,7 @@ export function AuctionSandbox({
               'flex-1 rounded-pill border-2 border-ink-900 px-3 py-1.5 text-sm font-semibold',
               tween,
               rule === 'first'
-                ? 'bg-brand-500 text-white'
+                ? 'bg-brand-600 text-white'
                 : 'bg-surface text-ink-700 hover:bg-surface-sunken',
             )}
           >

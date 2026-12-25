@@ -250,7 +250,7 @@ export function CommonKnowledgeCoordinator({
                 'flex-1 rounded-card border p-2 text-center transition-colors',
                 active
                   ? 'border-accent-500 bg-accent-300/25 text-ink-900'
-                  : 'border-ink-100 bg-surface-sunken text-ink-400',
+                  : 'border-ink-100 bg-surface-sunken text-ink-500',
               )}
             >
               <span className="font-display text-sm font-semibold">{rung.label}</span>
@@ -277,8 +277,8 @@ export function CommonKnowledgeCoordinator({
             className={cx(
               'flex aspect-square items-center justify-center rounded-[3px] text-[0.7rem] leading-none transition-colors duration-200 motion-reduce:transition-none',
               isActing
-                ? 'bg-accent-500 text-white'
-                : 'bg-surface-sunken text-ink-400 ring-1 ring-inset ring-ink-900/5',
+                ? 'bg-accent-600 text-white'
+                : 'bg-surface-sunken text-ink-500 ring-1 ring-inset ring-ink-900/5',
             )}
           >
             {isActing ? '✊' : '•'}

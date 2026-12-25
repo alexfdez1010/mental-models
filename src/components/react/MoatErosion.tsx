@@ -299,7 +299,7 @@ export function MoatErosion({
           aria-valuetext={valueTextTemplate.replace('{value}', String(moat))}
           className="mt-1 h-1.5 w-full cursor-pointer accent-success"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{moatLowLabel}</span>
           <span>{moatHighLabel}</span>
         </div>
@@ -324,7 +324,7 @@ export function MoatErosion({
           aria-valuetext={valueTextTemplate.replace('{value}', String(pressure))}
           className="mt-1 h-1.5 w-full cursor-pointer accent-danger"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{pressureLowLabel}</span>
           <span>{pressureHighLabel}</span>
         </div>

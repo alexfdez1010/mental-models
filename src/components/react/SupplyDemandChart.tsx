@@ -396,7 +396,7 @@ export function SupplyDemandChart({
             aria-valuetext={demandShift > 0 ? demandMoreLabel : demandShift < 0 ? demandLessLabel : 'neutral'}
             className="mt-1 h-1.5 w-full cursor-pointer accent-brand-600"
           />
-          <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+          <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
             <span>{demandLessLabel}</span>
             <span>{demandMoreLabel}</span>
           </div>
@@ -419,7 +419,7 @@ export function SupplyDemandChart({
             aria-valuetext={supplyShift > 0 ? supplyMoreLabel : supplyShift < 0 ? supplyLessLabel : 'neutral'}
             className="mt-1 h-1.5 w-full cursor-pointer accent-accent-500"
           />
-          <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+          <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
             <span>{supplyLessLabel}</span>
             <span>{supplyMoreLabel}</span>
           </div>

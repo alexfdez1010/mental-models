@@ -139,7 +139,7 @@ export function LocalUpdateTrace({ title, instructions, cases, protocols, nodeLa
     {pinnedA === 0 && <p className="mt-2 text-sm text-ink-700">{nodeLabels[0]}: {labels.pinnedLabel}</p>}
     <svg viewBox="0 0 320 240" role="img" aria-labelledby={`${id}-graph-title ${id}-graph-desc`} className="mx-auto my-3 w-full max-w-md">
       <title id={`${id}-graph-title`}>{labels.graphLabel}</title><desc id={`${id}-graph-desc`}>{labels.graphDescription}</desc>
-      {[0,1,2,3].map(i => <line key={i} x1={positions[i]![0]} y1={positions[i]![1]} x2={positions[(i+1)%4]![0]} y2={positions[(i+1)%4]![1]} stroke="currentColor" strokeWidth="2" className="text-ink-300" />)}
+      {[0,1,2,3].map(i => <line key={i} x1={positions[i]![0]} y1={positions[i]![1]} x2={positions[(i+1)%4]![0]} y2={positions[(i+1)%4]![1]} stroke="currentColor" strokeWidth="2" className="text-ink-500" />)}
       {nodes.map((node,i) => <g key={node} data-node={node} data-bit={shown.after[i]} data-updated={shown.reads.some(r => r.target === i)} transform={`translate(${positions[i]![0]},${positions[i]![1]})`}>
         <circle r="33" fill={shown.after[i] === 1 ? 'var(--color-brand-100)' : 'var(--color-surface)'} stroke="currentColor" strokeWidth={shown.reads.some(r => r.target === i) ? 4 : 2} className="text-brand-600" />
         <text textAnchor="middle" y="-6" fontSize="19" className="fill-current text-ink-700">{node}</text><text textAnchor="middle" y="20" fontSize="26" fontWeight="700" className="fill-current text-ink-900">{shown.after[i]}</text>

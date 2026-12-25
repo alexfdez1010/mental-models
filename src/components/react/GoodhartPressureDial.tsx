@@ -207,12 +207,12 @@ export function GoodhartPressureDial({
 
           {/* Axis ticks */}
           {[0, 50, 100].map((v) => (
-            <text key={`x${v}`} x={xToPx(v)} y={PAD_T + PLOT_H + 14} textAnchor="middle" fontSize="9" fill="var(--color-ink-400)">
+            <text key={`x${v}`} x={xToPx(v)} y={PAD_T + PLOT_H + 14} textAnchor="middle" fontSize="9" fill="var(--color-ink-500)">
               {v}
             </text>
           ))}
           {[0, 50, 100].map((v) => (
-            <text key={`y${v}`} x={PAD_L - 6} y={yToPx(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-400)">
+            <text key={`y${v}`} x={PAD_L - 6} y={yToPx(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">
               {v}
             </text>
           ))}

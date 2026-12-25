@@ -372,7 +372,7 @@ export function KellyBankrollSimulator({
                 strokeWidth="1"
                 strokeDasharray="3 4"
               />
-              <text x={PAD_L + 2} y={g.y - 2} fontSize="8" fill="var(--color-ink-400)">
+              <text x={PAD_L + 2} y={g.y - 2} fontSize="8" fill="var(--color-ink-500)">
                 {g.label}
               </text>
             </g>
@@ -384,7 +384,7 @@ export function KellyBankrollSimulator({
               <polyline points={chart.chosen} fill="none" stroke={colorChosen} strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
             </>
           ) : (
-            <text x={W / 2} y={H / 2} fontSize="11" textAnchor="middle" fill="var(--color-ink-400)">
+            <text x={W / 2} y={H / 2} fontSize="11" textAnchor="middle" fill="var(--color-ink-500)">
               {axisLabel}
             </text>
           )}
@@ -402,13 +402,13 @@ export function KellyBankrollSimulator({
       {/* Stat chips */}
       <div className="mt-3 grid grid-cols-3 gap-2 text-center">
         <div className="rounded-card border border-ink-100 bg-surface-sunken px-2 py-2">
-          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">{kellyStatLabel}</div>
+          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">{kellyStatLabel}</div>
           <div className="font-display text-sm font-semibold tabular-nums" style={{ color: colorKelly }}>
             {(fStar * 100).toFixed(0)}%
           </div>
         </div>
         <div className="rounded-card border border-ink-100 bg-surface-sunken px-2 py-2">
-          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">{growthStatLabel}</div>
+          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">{growthStatLabel}</div>
           <div
             className="font-display text-sm font-semibold tabular-nums"
             style={{ color: growthChosen >= 0 ? colorChosen : 'var(--color-danger)' }}
@@ -417,7 +417,7 @@ export function KellyBankrollSimulator({
           </div>
         </div>
         <div className="rounded-card border border-ink-100 bg-surface-sunken px-2 py-2">
-          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">{ruinStatLabel}</div>
+          <div className="text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">{ruinStatLabel}</div>
           <div className="font-display text-sm font-semibold tabular-nums text-ink-700">
             {sim ? `${Math.round(sim.chosen.ruinShare * 100)}%` : '—'}
           </div>
@@ -522,7 +522,7 @@ export function KellyBankrollSimulator({
 
       {/* Controls */}
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={run} className="brutal-btn bg-brand-500 px-4 py-2 font-display text-sm text-white">
+        <button type="button" onClick={run} className="brutal-btn bg-brand-600 px-4 py-2 font-display text-sm text-white">
           {runLabel}
         </button>
         <button

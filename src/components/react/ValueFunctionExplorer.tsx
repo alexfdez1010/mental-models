@@ -218,7 +218,7 @@ export function ValueFunctionExplorer({
           <text x={PAD} y={ORIGIN_Y - 8} textAnchor="start" fontSize="11" fontWeight="600" fill="var(--color-ink-500)">
             {lossesAxisLabel}
           </text>
-          <text x={ORIGIN_X + 6} y={PAD + 4} textAnchor="start" fontSize="10" fill="var(--color-ink-400)">
+          <text x={ORIGIN_X + 6} y={PAD + 4} textAnchor="start" fontSize="10" fill="var(--color-ink-500)">
             {valueAxisLabel}
           </text>
 

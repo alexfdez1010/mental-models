@@ -328,7 +328,7 @@ export function EvoTournament({
               <span
                 className={cx(
                   'font-mono text-xs font-bold tabular-nums',
-                  shares[i] > 0 ? 'text-ink-900' : 'text-ink-400 line-through',
+                  shares[i] > 0 ? 'text-ink-900' : 'text-ink-500 line-through',
                 )}
               >
                 {Math.round(shares[i] * 100)}%
@@ -373,7 +373,7 @@ export function EvoTournament({
             advance();
           }}
           disabled={won}
-          className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {stepLabel}
         </button>

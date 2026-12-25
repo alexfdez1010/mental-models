@@ -499,7 +499,7 @@ export function EntropyBox({
               type="button"
               onClick={() => (playing && modeRef.current === 'forward' ? pause() : play())}
               aria-pressed={playing && modeRef.current === 'forward'}
-              className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white"
+              className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white"
             >
               {playing && modeRef.current === 'forward' ? pauseLabel : playLabel}
             </button>
@@ -511,7 +511,7 @@ export function EntropyBox({
                 'inline-flex items-center rounded-pill px-3 py-2 font-display text-sm font-semibold ring-1 ring-inset transition-colors motion-reduce:transition-none',
                 canRewind
                   ? 'text-ink-700 ring-ink-300 hover:bg-surface-sunken'
-                  : 'cursor-not-allowed text-ink-300 ring-ink-100',
+                  : 'cursor-not-allowed text-ink-500 ring-ink-100',
               )}
             >
               {rewindLabel}

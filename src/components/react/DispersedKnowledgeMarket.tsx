@@ -360,7 +360,7 @@ export function DispersedKnowledgeMarket({
                     tileBase,
                     trades
                       ? 'bg-brand-600 text-white'
-                      : 'bg-surface-sunken text-ink-400 ring-1 ring-inset ring-ink-900/5',
+                      : 'bg-surface-sunken text-ink-500 ring-1 ring-inset ring-ink-900/5',
                     isShocked && 'ring-2 ring-inset ring-danger',
                   )}
                 >
@@ -385,9 +385,9 @@ export function DispersedKnowledgeMarket({
                   title={`value ${v}`}
                   className={cx(
                     tileBase,
-                    served && 'bg-accent-500 text-white',
+                    served && 'bg-accent-600 text-white',
                     !served && starving && 'bg-danger/10 text-danger ring-1 ring-inset ring-danger/50',
-                    !served && !starving && 'bg-surface-sunken text-ink-400 ring-1 ring-inset ring-ink-900/5',
+                    !served && !starving && 'bg-surface-sunken text-ink-500 ring-1 ring-inset ring-ink-900/5',
                   )}
                 >
                   {starving ? <span className="text-[0.55rem]">!</span> : null}
@@ -434,7 +434,7 @@ export function DispersedKnowledgeMarket({
             style={{ left: `${Math.min(100, Math.max(0, current.price))}%` }}
           />
         </div>
-        <div className="mt-1 flex justify-between text-[0.65rem] text-ink-400">
+        <div className="mt-1 flex justify-between text-[0.65rem] text-ink-500">
           <span>0</span>
           <span className="font-mono font-semibold text-ink-700">
             {priceLabel}: {current.price}
@@ -475,7 +475,7 @@ export function DispersedKnowledgeMarket({
           <span className={cx(mode === 'planner' && 'text-brand-700')}>
             {plannerLabel}: {planner.welfare}
           </span>
-          <span className="text-ink-400"> · </span>
+          <span className="text-ink-500"> · </span>
           <span className={cx(mode === 'market' && 'text-brand-700')}>
             {marketLabel}: {market.welfare}
           </span>

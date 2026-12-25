@@ -381,7 +381,7 @@ export function ManyWorldsExplorer({
           onChange={(e) => setTurbulence(Number(e.target.value))}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand-600"
         />
-        <div className="mt-1 flex justify-between text-[0.6rem] font-semibold uppercase tracking-wide text-ink-400">
+        <div className="mt-1 flex justify-between text-[0.6rem] font-semibold uppercase tracking-wide text-ink-500">
           <span>{calmEndLabel}</span>
           <span>{wildEndLabel}</span>
         </div>

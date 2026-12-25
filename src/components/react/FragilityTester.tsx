@@ -419,7 +419,7 @@ export function FragilityTester({
           aria-valuetext={`volatility ${volatility}`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{volLowLabel}</span>
           <span>{volHighLabel}</span>
         </div>
@@ -445,7 +445,7 @@ export function FragilityTester({
           type="button"
           onClick={fire}
           disabled={running || !canRun}
-          className="brutal-btn bg-brand-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="brutal-btn bg-brand-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {fireLabel}
         </button>

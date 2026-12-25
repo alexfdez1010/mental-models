@@ -171,7 +171,7 @@ export function RazorBalance({
                       key={`${reactId}-${step}-${i}-a${j}`}
                       className="flex items-start gap-1.5 text-sm leading-snug text-ink-700"
                     >
-                      <span className="mt-0.5 text-brand-500" aria-hidden>
+                      <span className="mt-0.5 text-brand-600" aria-hidden>
                         •
                       </span>
                       <span>{a}</span>

@@ -411,7 +411,7 @@ export function FitnessLandscape({
           aria-valuetext={`ruggedness ${rug} percent`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-accent-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{ruggednessLowLabel}</span>
           <span>{ruggednessHighLabel}</span>
         </div>
@@ -422,7 +422,7 @@ export function FitnessLandscape({
         <button
           type="button"
           onClick={drop}
-          className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white"
+          className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white"
         >
           {dropLabel}
         </button>
@@ -440,7 +440,7 @@ export function FitnessLandscape({
             type="button"
             onClick={step}
             disabled={pos === null}
-            className="brutal-btn bg-brand-500 px-3 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="brutal-btn bg-brand-600 px-3 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {stepLabel}
           </button>

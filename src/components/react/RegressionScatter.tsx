@@ -225,7 +225,7 @@ export function RegressionScatter({
           {/* Score axis */}
           <line x1={AXIS_X} y1={PAD_T} x2={AXIS_X} y2={PAD_T + PLOT_H} stroke="var(--color-ink-300)" strokeWidth="1.5" />
           {[SCORE_LO, FIELD_MEAN, SCORE_HI].map((v) => (
-            <text key={v} x={AXIS_X - 6} y={scoreToY(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-400)">
+            <text key={v} x={AXIS_X - 6} y={scoreToY(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">
               {v}
             </text>
           ))}
@@ -254,13 +254,13 @@ export function RegressionScatter({
             textAnchor="middle"
             fontSize="11"
             fontWeight="600"
-            fill={revealed ? 'var(--color-ink-600)' : 'var(--color-ink-300)'}
+            fill={revealed ? 'var(--color-ink-600)' : 'var(--color-ink-500)'}
           >
             {round2Label}
           </text>
 
           {field.length === 0 ? (
-            <text x={(AXIS_X + W) / 2} y={H / 2} textAnchor="middle" fontSize="12" fill="var(--color-ink-400)">
+            <text x={(AXIS_X + W) / 2} y={H / 2} textAnchor="middle" fontSize="12" fill="var(--color-ink-500)">
               {emptyHint}
             </text>
           ) : null}
