@@ -5,7 +5,7 @@
  * `lang` and copy, never in logic.
  */
 
-import type { CourseNode, TagOption } from '@/components/react';
+import type { CourseNode, TagOption } from '@/components/react/CourseGraph';
 import { getTopics, getLessons } from '@/lib/content';
 import { getRoadmapSummaries } from '@/lib/roadmaps';
 import type { Difficulty } from '@/lib/catalog-filter';

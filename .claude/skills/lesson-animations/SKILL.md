@@ -32,12 +32,13 @@ islands are something *you build* for your topic. The generic building blocks
 below exist; the moving explanation of *your* concept does not yet, so author it.
 
 Author animations as React islands in `src/components/react/` and follow the
-**same rules as every component** (see `exercise-components`): barrel export,
-`@` alias + `cx`, design tokens only, JSDoc'd props, `bun run check` clean.
+**same rules as every component** (see `exercise-components`): direct module
+imports (`@/components/react/<Name>`), `@` alias + `cx`, design tokens only,
+JSDoc'd props, `bun run check` clean.
 Prefer an **interactive** island (user scrubs a slider / steps through) over a
 passive loop — interaction cements understanding.
 
-Generic building blocks already in the project (`@/components/react`):
+Generic building blocks already in the project (`src/components/react/<Name>.tsx`):
 
 - **`MindMap`** — the **chunking close**. End each lesson with a learner-facing
   "big picture" mind map (Mermaid `mindmap`) that links the section concepts into
@@ -46,7 +47,7 @@ Generic building blocks already in the project (`@/components/react`):
   and an accessible text outline from the same tree:
 
   ```mdx
-  import { MindMap } from '@/components/react';
+  import { MindMap } from '@/components/react/MindMap';
 
   <MindMap
     client:visible
@@ -89,9 +90,9 @@ Generic building blocks already in the project (`@/components/react`):
 ## Wire it into the lesson
 
 ```mdx
-import { Reveal } from '@/components/react';
+import { Reveal } from '@/components/react/Reveal';
 // or the custom island you authored for this topic, e.g.:
-import { ConceptPlayground } from '@/components/react';
+import { ConceptPlayground } from '@/components/react/ConceptPlayground';
 
 <ConceptPlayground client:visible />
 ```

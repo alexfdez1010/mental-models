@@ -182,10 +182,10 @@ authored content.
 
 ## Component inventory (React islands)
 
-All live in `src/components/react/` and are re-exported from
-`@/components/react`. In MDX they hydrate as islands — pick a client directive
-(`client:load` / `client:visible` / `client:idle`). Every component accepts a
-`className` for token-based overrides.
+All live in `src/components/react/` and are imported directly by module path
+(`@/components/react/<Component>`). In MDX they hydrate as islands — pick a
+client directive (`client:load` / `client:visible` / `client:idle`). Every
+component accepts a `className` for token-based overrides.
 
 ### Callout
 
@@ -193,7 +193,7 @@ Colored info box. `variant`: `info` (default, brand) | `success` | `warning` |
 `tip`; optional `title`.
 
 ```mdx
-import { Callout } from '@/components/react';
+import { Callout } from '@/components/react/Callout';
 
 <Callout variant="tip" title="Heads up" client:visible>
   Define every term on first use — a beginner lesson assumes no prior knowledge.
@@ -208,7 +208,7 @@ Single multiple-choice question. `question`, `options[]`
 keyboard + `aria-live` accessible.
 
 ```mdx
-import { MCQ } from '@/components/react';
+import { MCQ } from '@/components/react/MCQ';
 
 <MCQ
   client:visible
@@ -230,7 +230,7 @@ score screen. `title?`, `questions: MCQProps[]`, plus forwarded/label props
 `restartLabel`, `checkLabel`, `retryLabel`).
 
 ```mdx
-import { Quiz } from '@/components/react';
+import { Quiz } from '@/components/react/Quiz';
 
 <Quiz
   client:visible
@@ -250,7 +250,7 @@ Server-rendered content stays visible before hydration and with JavaScript off.
 motion. Best with `client:visible`.
 
 ```mdx
-import { Reveal } from '@/components/react';
+import { Reveal } from '@/components/react/Reveal';
 
 <Reveal delay={120} client:visible>
   <img src="/diagrams/example.svg" alt="A diagram that supports the lesson" />
@@ -267,7 +267,7 @@ per blank on **Check**. i18n props: `checkLabel`, `retryLabel`,
 `explanationLabel`, `instructions`.
 
 ```mdx
-import { FillBlank } from '@/components/react';
+import { FillBlank } from '@/components/react/FillBlank';
 
 <FillBlank
   client:visible
@@ -284,7 +284,7 @@ Match a column of concepts to their definitions. `pairs: { concept, definition }
 green/red. i18n props: `checkLabel`, `retryLabel`, `instructions`.
 
 ```mdx
-import { MatchConcepts } from '@/components/react';
+import { MatchConcepts } from '@/components/react/MatchConcepts';
 
 <MatchConcepts
   client:visible
@@ -297,8 +297,8 @@ import { MatchConcepts } from '@/components/react';
 
 ### The rest of the kit
 
-The barrel `@/components/react` also exports — all **topic-agnostic** and
-documented inline:
+`src/components/react/` also includes — all **topic-agnostic**, documented inline,
+and imported directly via `@/components/react/<Component>`:
 
 - **Assessment:** `FinalExam` (a graded, end-of-course exam).
 - **Exercises:** `Categorize` (sort items into buckets), `FillBlank`,
@@ -308,8 +308,8 @@ documented inline:
   `LessonComplete`, `CourseComplete`, `ProgressTransfer`.
 
 These are the generic building blocks every subject reuses. Author *subject-specific*
-chart/animation islands as their own files and add them to the barrel — see the
-`exercise-components` and `lesson-animations` skills.
+chart/animation islands as their own files under `src/components/react/<Name>.tsx`
+and import them directly — see the `exercise-components` and `lesson-animations` skills.
 
 
 ## Accessibility & reduced motion

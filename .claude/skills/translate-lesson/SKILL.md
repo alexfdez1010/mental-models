@@ -48,7 +48,7 @@ change only the locale-bound `topic` reference:
 
 - Same number and nesting of `##` / `###` headings (they drive the ToC) —
   translate the heading text, keep the hierarchy.
-- Keep all `import { … } from '@/components/react'` lines unchanged.
+- Keep all `import { … } from '@/components/react/<Component>'` lines unchanged.
 - Translate prose, `Callout` titles/bodies, `MCQ`/`Quiz` questions, options,
   and explanations.
 - Keep math, code blocks, and `client:*` directives byte-identical.

@@ -165,8 +165,15 @@ updated: 2026-05-30                # ISO date
 At the top of the MDX body:
 
 ```mdx
-import { Callout, MCQ, Quiz, FinalExam, Reveal,
-         MatchConcepts, Categorize, FillBlank, MindMap } from '@/components/react';
+import { Callout } from '@/components/react/Callout';
+import { MCQ } from '@/components/react/MCQ';
+import { Quiz } from '@/components/react/Quiz';
+import { FinalExam } from '@/components/react/FinalExam';
+import { Reveal } from '@/components/react/Reveal';
+import { MatchConcepts } from '@/components/react/MatchConcepts';
+import { Categorize } from '@/components/react/Categorize';
+import { FillBlank } from '@/components/react/FillBlank';
+import { MindMap } from '@/components/react/MindMap';
 ```
 
 Exercise islands: `MCQ` (add `pretest` for prequestions, `allowMultiple` for
@@ -177,7 +184,7 @@ for each.
 
 Interactive islands need `client:visible`; `Callout` is presentational (no directive).
 
-These are the **only** islands the template ships in `@/components/react`: `MCQ`,
+These are the **only** islands the template ships in `src/components/react/` (each imported directly via `@/components/react/<Name>`): `MCQ`,
 `Quiz`, `FinalExam`, `Reveal`, `Callout`, `FillBlank`, `MatchConcepts`,
 `Categorize`, `MindMap`, `CourseGraph`, `LessonComplete`, `CourseComplete`,
 `ProgressTransfer`. **No subject-specific chart or animation islands exist** —

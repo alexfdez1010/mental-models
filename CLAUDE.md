@@ -81,9 +81,9 @@ artifact, not a summary — err on the side of *too much* over *too little*.
 Going exhaustive multiplies the independent work — so **fan it out across many
 subagents by default**, in a single message, rather than sequentially.
 
-- One agent per **new chart/animation component**, run concurrently — but each
-  agent only **creates its own file**; never let parallel agents edit the shared
-  barrel `src/components/react/index.ts` (race). Wire the barrel centrally afterward.
+- One agent per **new chart/animation component**, run concurrently — each
+  agent creates its own self-contained file under `src/components/react/<Name>.tsx`
+  and lessons import it directly from `@/components/react/<Name>` (no shared barrel file).
 - One agent per **section draft**, per **lesson**, per **locale twin**.
 - Send all independent agent calls in **one message** so they run at once.
 - Reserve sequential work for genuinely dependent steps (research → write →
@@ -107,7 +107,8 @@ relative `../` paths. Configured in `tsconfig.json` (`paths: { "@/*": ["src/*"] 
 
 ```ts
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { MCQ, Quiz } from '@/components/react';
+import { MCQ } from '@/components/react/MCQ';
+import { Quiz } from '@/components/react/Quiz';
 import { useTranslations, localizePath } from '@/i18n/utils';
 ```
 
@@ -122,7 +123,8 @@ src/
   components/
     react/        # Reusable interactive islands. Generic kit: MCQ, Quiz, FinalExam,
                   # Callout, Reveal, FillBlank, MatchConcepts, Categorize, MindMap,
-                  # CourseGraph, LessonComplete, CourseComplete. Barrel: index.ts.
+                  # CourseGraph, LessonComplete, CourseComplete. Import each
+                  # component directly from `@/components/react/<Name>`.
                   # Add subject-specific chart/animation islands here.
     seo/Seo.astro # All <head> meta: title, OG, Twitter, hreflang, JSON-LD
     ui/           # Header, Footer, Breadcrumbs (Astro chrome)
@@ -192,9 +194,11 @@ and set frontmatter (see schema in `src/content.config.ts`):
 - Lesson: `src/content/lessons/en/<topic>/<lesson>.mdx` → `title, description, topic: "en/<topic>", order, minutes?, updated?`.
 - Add the Spanish twins under `.../es/...` with `topic: "es/<topic>"`.
 - Use `##`/`###` headings (they feed the lesson Table of Contents).
-- Import interactive components from `@/components/react` and add `client:visible`
-  (except `<Callout>`, which is presentational). In Spanish lessons pass the Spanish label
-  props (e.g. `checkLabel`, `scoreLabel`).
+- Import each interactive component directly from `@/components/react/<Component>`
+  (e.g. `import { MCQ } from '@/components/react/MCQ';`) and add `client:visible`
+  (except `<Callout>`, which is presentational). Never import from `@/components/react`
+  as a barrel — `bun run check` rejects it so Astro splits each island into its own chunk.
+  In Spanish lessons pass the Spanish label props (e.g. `checkLabel`, `scoreLabel`).
 
 The **`/new-lesson` skill** scaffolds a topic or lesson end-to-end — prefer it.
 It chains the project skill suite:
@@ -236,7 +240,7 @@ do this).
 | `bun run dev` | Dev server |
 | `bun run build` | Static build → `dist/` for Cloudflare Pages |
 | `bun run preview` | Preview the build |
-| `bun run check` | `check:latex` + `check:island-latex` + `astro check` + `tsc --noEmit` |
+| `bun run check` | `check:latex` + `check:island-latex` + `check:react-imports` + `astro check` + `tsc --noEmit` |
 | `bun run og:generate` / `og:build` | Generate OG images |
 | `bun run og:changed` | OG images only for routes affected by git-changed files |
 | `bun run audit` / `audit:fix` | Vuln report / `bun update` + report |
