@@ -14,8 +14,8 @@ import { parseId, localizePath, locales, type Lang } from '@/i18n/utils';
 type TopicEntry = CollectionEntry<'topics'>;
 type LessonEntry = CollectionEntry<'lessons'>;
 
-/** Drafts are shown in dev, hidden in production builds. */
-const includeDrafts = import.meta.env.DEV;
+/** True in `astro dev`; false in production static builds. */
+const isDev = (): boolean => Boolean(import.meta.env.DEV);
 
 /** A topic with its locale + bare slug resolved from the id. */
 export interface TopicView {
@@ -41,7 +41,20 @@ export interface AlternateLink {
   href: string;
 }
 
-const keep = (data: { draft?: boolean }): boolean => includeDrafts || !data.draft;
+/** A localized link to a neighboring lesson within a topic. */
+export interface LessonNeighborLink {
+  title: string;
+  href: string;
+}
+
+/** Previous/next neighbor links for a lesson within its topic. */
+export interface LessonNeighbors {
+  prev: LessonNeighborLink | null;
+  next: LessonNeighborLink | null;
+}
+
+const keep = (data: { draft?: boolean }, includeDrafts = isDev()): boolean =>
+  includeDrafts || !data.draft;
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }): number =>
   a.data.order - b.data.order;
 
@@ -70,6 +83,118 @@ const byDifficultyThenOrder = (
   return a.data.title.localeCompare(b.data.title);
 };
 
+interface TopicIndex {
+  topicsByLang: Map<Lang, readonly TopicView[]>;
+  topicByKey: Map<string, TopicEntry>;
+}
+
+interface LessonIndex {
+  lessonsByLang: Map<Lang, readonly LessonView[]>;
+  lessonsByTopic: Map<string, readonly LessonView[]>;
+  lessonByKey: Map<string, LessonEntry>;
+}
+
+let topicIndexPromise: Promise<TopicIndex> | null = null;
+let lessonIndexPromise: Promise<LessonIndex> | null = null;
+
+/**
+ * Reset build-only memoized index promises. Intended for unit tests.
+ */
+export function resetContentCache(): void {
+  topicIndexPromise = null;
+  lessonIndexPromise = null;
+}
+
+async function buildTopicIndex(): Promise<TopicIndex> {
+  const includeDrafts = isDev();
+  const all = await getCollection('topics');
+  const topicsByLang = new Map<Lang, TopicView[]>();
+  const topicByKey = new Map<string, TopicEntry>();
+
+  for (const entry of all) {
+    topicByKey.set(entry.id, entry);
+    if (!keep(entry.data, includeDrafts)) continue;
+    const { lang, topic: slug } = parseId(entry.id);
+    let list = topicsByLang.get(lang);
+    if (!list) {
+      list = [];
+      topicsByLang.set(lang, list);
+    }
+    list.push({ entry, lang, slug });
+  }
+
+  for (const list of topicsByLang.values()) {
+    list.sort((a, b) => byDifficultyThenOrder(a.entry, b.entry));
+    Object.freeze(list);
+  }
+
+  return { topicsByLang, topicByKey };
+}
+
+function getTopicIndex(): Promise<TopicIndex> {
+  if (isDev()) return buildTopicIndex();
+  if (!topicIndexPromise) {
+    topicIndexPromise = buildTopicIndex().catch((err) => {
+      topicIndexPromise = null;
+      throw err;
+    });
+  }
+  return topicIndexPromise;
+}
+
+async function buildLessonIndex(): Promise<LessonIndex> {
+  const includeDrafts = isDev();
+  const all = await getCollection('lessons');
+  const lessonsByLang = new Map<Lang, LessonView[]>();
+  const lessonsByTopic = new Map<string, LessonView[]>();
+  const lessonByKey = new Map<string, LessonEntry>();
+
+  for (const entry of all) {
+    lessonByKey.set(entry.id, entry);
+    if (!keep(entry.data, includeDrafts)) continue;
+    const { lang, topic: topicSlug, lesson } = parseId(entry.id);
+    const lessonSlug = lesson ?? '';
+    const view: LessonView = { entry, lang, topicSlug, lessonSlug };
+
+    let byLang = lessonsByLang.get(lang);
+    if (!byLang) {
+      byLang = [];
+      lessonsByLang.set(lang, byLang);
+    }
+    byLang.push(view);
+
+    const topicKey = `${lang}/${topicSlug}`;
+    let byTopic = lessonsByTopic.get(topicKey);
+    if (!byTopic) {
+      byTopic = [];
+      lessonsByTopic.set(topicKey, byTopic);
+    }
+    byTopic.push(view);
+  }
+
+  for (const list of lessonsByLang.values()) {
+    list.sort((a, b) => byOrder(a.entry, b.entry));
+    Object.freeze(list);
+  }
+  for (const list of lessonsByTopic.values()) {
+    list.sort((a, b) => byOrder(a.entry, b.entry));
+    Object.freeze(list);
+  }
+
+  return { lessonsByLang, lessonsByTopic, lessonByKey };
+}
+
+function getLessonIndex(): Promise<LessonIndex> {
+  if (isDev()) return buildLessonIndex();
+  if (!lessonIndexPromise) {
+    lessonIndexPromise = buildLessonIndex().catch((err) => {
+      lessonIndexPromise = null;
+      throw err;
+    });
+  }
+  return lessonIndexPromise;
+}
+
 /** Map a topic entry to its bare slug (drops the locale prefix). */
 export function topicSlugOf(entry: TopicEntry): string {
   return parseId(entry.id).topic;
@@ -85,14 +210,8 @@ export function lessonSlugsOf(entry: LessonEntry): { topicSlug: string; lessonSl
  * Non-draft topics for a locale, sorted by `order`, each with its bare slug.
  */
 export async function getTopics(lang: Lang): Promise<TopicView[]> {
-  const all = await getCollection('topics', ({ id, data }) => {
-    return parseId(id).lang === lang && keep(data);
-  });
-  return all.sort(byDifficultyThenOrder).map((entry) => ({
-    entry,
-    lang,
-    slug: topicSlugOf(entry),
-  }));
+  const { topicsByLang } = await getTopicIndex();
+  return (topicsByLang.get(lang) ?? []).slice();
 }
 
 /**
@@ -100,41 +219,32 @@ export async function getTopics(lang: Lang): Promise<TopicView[]> {
  * `order`, each with bare topic/lesson slugs.
  */
 export async function getLessons(lang: Lang, topicSlug?: string): Promise<LessonView[]> {
-  const all = await getCollection('lessons', ({ id, data }) => {
-    const { lang: l, topic } = parseId(id);
-    if (l !== lang) return false;
-    if (topicSlug && topic !== topicSlug) return false;
-    return keep(data);
-  });
-  return all.sort(byOrder).map((entry) => {
-    const { topicSlug: ts, lessonSlug } = lessonSlugsOf(entry);
-    return { entry, lang, topicSlug: ts, lessonSlug };
-  });
+  const { lessonsByLang, lessonsByTopic } = await getLessonIndex();
+  const list = topicSlug
+    ? lessonsByTopic.get(`${lang}/${topicSlug}`)
+    : lessonsByLang.get(lang);
+  return (list ?? []).slice();
 }
 
 /** Count of non-draft lessons within a topic (for catalog cards). */
 export async function getLessonCount(lang: Lang, topicSlug: string): Promise<number> {
-  const lessons = await getLessons(lang, topicSlug);
-  return lessons.length;
+  const { lessonsByTopic } = await getLessonIndex();
+  return lessonsByTopic.get(`${lang}/${topicSlug}`)?.length ?? 0;
 }
 
 /**
- * Previous/next lesson within the same topic, by `order`. Each neighbor is a
- * { title, href } using a localized path, or null at the ends.
+ * Derive previous/next lesson links from an already-fetched, ordered
+ * `LessonView[]` array for a topic, avoiding a second collection lookup.
  */
-export async function getLessonNeighbors(
-  lang: Lang,
-  topicSlug: string,
+export function deriveLessonNeighbors(
+  lessons: readonly LessonView[],
   lessonSlug: string,
-): Promise<{
-  prev: { title: string; href: string } | null;
-  next: { title: string; href: string } | null;
-}> {
-  const lessons = await getLessons(lang, topicSlug);
+  lang: Lang,
+): LessonNeighbors {
   const idx = lessons.findIndex((l) => l.lessonSlug === lessonSlug);
   if (idx === -1) return { prev: null, next: null };
 
-  const toLink = (l: LessonView | undefined) =>
+  const toLink = (l: LessonView | undefined): LessonNeighborLink | null =>
     l
       ? { title: l.entry.data.title, href: localizePath(`/${l.topicSlug}/${l.lessonSlug}`, lang) }
       : null;
@@ -146,6 +256,20 @@ export async function getLessonNeighbors(
 }
 
 /**
+ * Previous/next lesson within the same topic, by `order`. Each neighbor is a
+ * { title, href } using a localized path, or null at the ends.
+ */
+export async function getLessonNeighbors(
+  lang: Lang,
+  topicSlug: string,
+  lessonSlug: string,
+): Promise<LessonNeighbors> {
+  const { lessonsByTopic } = await getLessonIndex();
+  const lessons = lessonsByTopic.get(`${lang}/${topicSlug}`) ?? [];
+  return deriveLessonNeighbors(lessons, lessonSlug, lang);
+}
+
+/**
  * hreflang alternates for a bare topic path (e.g. "/photography").
  * Includes only locales where the topic entry EXISTS; missing locales fall
  * back to that locale's home. The current locale is always represented.
@@ -154,10 +278,13 @@ export async function getTopicAlternates(
   bareTopicPath: string,
 ): Promise<AlternateLink[]> {
   const slug = bareTopicPath.replace(/^\/+/, '').split('/')[0];
+  const includeDrafts = isDev();
+  const topicByKey = includeDrafts ? null : (await getTopicIndex()).topicByKey;
   const out: AlternateLink[] = [];
   for (const lang of locales) {
-    const entry = await getEntry('topics', `${lang}/${slug}`);
-    const exists = entry && keep(entry.data);
+    const key = `${lang}/${slug}`;
+    const entry = topicByKey ? topicByKey.get(key) : await getEntry('topics', key);
+    const exists = Boolean(entry && keep(entry.data, includeDrafts));
     out.push({
       lang,
       href: exists ? localizePath(`/${slug}`, lang) : localizePath('/', lang),
@@ -176,12 +303,17 @@ export async function getAlternates(
 ): Promise<AlternateLink[]> {
   const parts = bareLessonPath.replace(/^\/+/, '').split('/');
   const [topicSlug, lessonSlug] = parts;
+  const includeDrafts = isDev();
+  const lessonByKey = includeDrafts || !lessonSlug ? null : (await getLessonIndex()).lessonByKey;
   const out: AlternateLink[] = [];
   for (const lang of locales) {
-    const entry = lessonSlug
-      ? await getEntry('lessons', `${lang}/${topicSlug}/${lessonSlug}`)
-      : undefined;
-    const exists = entry && keep(entry.data);
+    const key = `${lang}/${topicSlug}/${lessonSlug}`;
+    const entry = !lessonSlug
+      ? undefined
+      : lessonByKey
+        ? lessonByKey.get(key)
+        : await getEntry('lessons', key);
+    const exists = Boolean(entry && keep(entry.data, includeDrafts));
     out.push({
       lang,
       href: exists
@@ -228,8 +360,13 @@ export async function getTopicEntry(
   lang: Lang,
   topicSlug: string,
 ): Promise<TopicEntry | null> {
-  const entry = await getEntry('topics', `${lang}/${topicSlug}`);
-  return entry ?? null;
+  const key = `${lang}/${topicSlug}`;
+  if (isDev()) {
+    const entry = await getEntry('topics', key);
+    return entry ?? null;
+  }
+  const { topicByKey } = await getTopicIndex();
+  return topicByKey.get(key) ?? null;
 }
 
 /** Look up a lesson entry by locale + bare slugs (or null). */
@@ -238,6 +375,11 @@ export async function getLessonEntry(
   topicSlug: string,
   lessonSlug: string,
 ): Promise<LessonEntry | null> {
-  const entry = await getEntry('lessons', `${lang}/${topicSlug}/${lessonSlug}`);
-  return entry ?? null;
+  const key = `${lang}/${topicSlug}/${lessonSlug}`;
+  if (isDev()) {
+    const entry = await getEntry('lessons', key);
+    return entry ?? null;
+  }
+  const { lessonByKey } = await getLessonIndex();
+  return lessonByKey.get(key) ?? null;
 }
