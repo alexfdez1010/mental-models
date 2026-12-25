@@ -97,7 +97,7 @@ export function NetworkThresholdTrace({
   const label = (teamId: string) => teams.find(t => t.id === teamId)!.label;
   const progress = progressTemplate.replace('{round}', String(round)).replace('{active}', String(active.size)).replace('{total}', String(teams.length)).replace('{state}', closed ? closedLabel : openLabel);
   const status = (teamId: string) => seeds.includes(teamId) ? seedLabel : active.has(teamId) ? (newly.has(teamId) ? newLabel : activeLabel) : next.has(teamId) ? nextLabel : inactiveLabel;
-  const stroke = (teamId: string) => active.has(teamId) ? 'text-brand-600' : next.has(teamId) ? 'text-accent-600' : 'text-ink-400';
+  const stroke = (teamId: string) => active.has(teamId) ? 'text-brand-600' : next.has(teamId) ? 'text-accent-600' : 'text-ink-500';
   return (
     <section className={cx('not-prose my-8 rounded-card bg-surface p-4 sm:p-6 shadow-soft', className)} aria-labelledby={`${id}-title`}>
       <h3 id={`${id}-title`} className="mb-4 font-display text-xl font-bold text-ink-900">{title ?? graphLabel}</h3>
@@ -114,7 +114,7 @@ export function NetworkThresholdTrace({
         {arcs.map(([source, target]) => {
           const [sx, sy] = positions[teams.findIndex(t => t.id === source)]!, [tx, ty] = positions[teams.findIndex(t => t.id === target)]!;
           const length = Math.hypot(tx - sx, ty - sy), dx = (tx - sx) / length, dy = (ty - sy) / length;
-          return <line key={`${source}-${target}`} x1={sx + dx * 31} y1={sy + dy * 31} x2={tx - dx * 35} y2={ty - dy * 35} stroke="currentColor" strokeWidth="2.5" markerEnd={`url(#${id}-arrow)`} className="text-ink-400" />;
+          return <line key={`${source}-${target}`} x1={sx + dx * 31} y1={sy + dy * 31} x2={tx - dx * 35} y2={ty - dy * 35} stroke="currentColor" strokeWidth="2.5" markerEnd={`url(#${id}-arrow)`} className="text-ink-500" />;
         })}
         {teams.map((team, index) => <g key={team.id} transform={`translate(${positions[index]![0]},${positions[index]![1]})`}><circle r="29" fill={active.has(team.id) ? 'var(--color-brand-100)' : 'var(--color-surface)'} /><circle r="29" fill="none" stroke="currentColor" strokeWidth={next.has(team.id) ? 4 : 2.5} strokeDasharray={next.has(team.id) ? '5 4' : undefined} className={stroke(team.id)} /><text textAnchor="middle" dy="8" fontSize="24" fontWeight="700" className="fill-current text-ink-900">{team.id}</text></g>)}
       </svg>

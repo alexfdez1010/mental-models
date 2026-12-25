@@ -191,7 +191,7 @@ export function CommonsDepletion({
           </span>
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-[0.65rem] text-ink-400">
+      <div className="mt-1 flex justify-between text-[0.65rem] text-ink-500">
         <span>{seasonLabel} 0</span>
         <span>
           {seasonLabel} {rounds}

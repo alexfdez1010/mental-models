@@ -423,7 +423,7 @@ export function PunctuatedTimeline({
           aria-valuetext={`${shock} of 10`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-accent"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{shockLowLabel}</span>
           <span>{shockHighLabel}</span>
         </div>
@@ -445,7 +445,7 @@ export function PunctuatedTimeline({
           aria-valuetext={`${constraint} of 10`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{constraintLowLabel}</span>
           <span>{constraintHighLabel}</span>
         </div>

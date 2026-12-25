@@ -236,7 +236,7 @@ export function LoopSimulator({
                 'rounded-pill px-4 py-1.5 text-sm font-semibold transition-colors motion-reduce:transition-none',
                 mode === m
                   ? m === 'reinforcing'
-                    ? 'bg-accent-500 text-white shadow-soft'
+                    ? 'bg-accent-600 text-white shadow-soft'
                     : 'bg-brand-600 text-white shadow-soft'
                   : 'text-ink-600 hover:text-ink-900',
               )}
@@ -288,7 +288,7 @@ export function LoopSimulator({
                 strokeWidth="1.5"
                 strokeDasharray="6 4"
               />
-              <text x={PAD_L + PLOT_W} y={model.sy(GOAL) - 4} textAnchor="end" fontSize="9" fill="var(--color-brand-500)">
+              <text x={PAD_L + PLOT_W} y={model.sy(GOAL) - 4} textAnchor="end" fontSize="9" fill="var(--color-brand-600)">
                 {goalLegendLabel} · {GOAL}
               </text>
             </g>
@@ -370,7 +370,7 @@ export function LoopSimulator({
             htmlFor={`${reactId}-d`}
             className={cx(
               'text-[0.65rem] font-bold uppercase tracking-wide',
-              isBalancing ? 'text-ink-500' : 'text-ink-300',
+              isBalancing ? 'text-ink-500' : 'text-ink-500',
             )}
           >
             {delayLabel}
@@ -391,7 +391,7 @@ export function LoopSimulator({
             <span
               className={cx(
                 'w-10 shrink-0 text-right font-mono text-xs font-semibold',
-                isBalancing ? 'text-ink-700' : 'text-ink-300',
+                isBalancing ? 'text-ink-700' : 'text-ink-500',
               )}
             >
               {delay}

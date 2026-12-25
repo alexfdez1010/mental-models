@@ -360,7 +360,7 @@ export function DebiasingBench({
                 className={cx(
                   'rounded-pill px-3 py-1 text-xs font-semibold',
                   tween,
-                  on ? 'bg-brand-500 text-white' : 'bg-surface-sunken text-ink-600 hover:bg-ink-100',
+                  on ? 'bg-brand-600 text-white' : 'bg-surface-sunken text-ink-600 hover:bg-ink-100',
                 )}
               >
                 {s.name}
@@ -413,7 +413,7 @@ export function DebiasingBench({
             aria-hidden
           />
         </div>
-        <div className="mt-1 flex items-center justify-between text-[0.6rem] font-semibold uppercase tracking-wide text-ink-400">
+        <div className="mt-1 flex items-center justify-between text-[0.6rem] font-semibold uppercase tracking-wide text-ink-500">
           <span>{meterLowLabel}</span>
           <span>{meterHighLabel}</span>
         </div>

@@ -206,7 +206,7 @@ export function TailExplorer({
           />
 
           {visible.length === 0 ? (
-            <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="12" fill="var(--color-ink-400)">
+            <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="12" fill="var(--color-ink-500)">
               {emptyHint}
             </text>
           ) : null}

@@ -415,7 +415,7 @@ export function IteratedDilemma({
           type="button"
           onClick={step}
           disabled={done}
-          className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {stepLabel}
         </button>

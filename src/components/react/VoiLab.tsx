@@ -382,7 +382,7 @@ export function VoiLab({
           {[0, yMax / 2, yMax].map((t, i) => (
             <g key={i}>
               <line x1={PAD_L} y1={yScale(t)} x2={PAD_L + PLOT_W} y2={yScale(t)} stroke="var(--color-ink-100)" strokeWidth="1" />
-              <text x={PAD_L - 6} y={yScale(t) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-400)">
+              <text x={PAD_L - 6} y={yScale(t) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">
                 {money(t)}
               </text>
             </g>

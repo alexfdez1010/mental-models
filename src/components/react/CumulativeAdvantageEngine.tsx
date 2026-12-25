@@ -345,7 +345,7 @@ export function CumulativeAdvantageEngine({
                 x={PAD_L + 4}
                 y={PAD_T + 10}
                 fontSize="9"
-                fill="var(--color-ink-400)"
+                fill="var(--color-ink-500)"
               >
                 log(size)
               </text>
@@ -354,7 +354,7 @@ export function CumulativeAdvantageEngine({
                 y={PAD_T + PLOT_H + 16}
                 fontSize="9"
                 textAnchor="end"
-                fill="var(--color-ink-400)"
+                fill="var(--color-ink-500)"
               >
                 log(rank) →
               </text>
@@ -362,7 +362,7 @@ export function CumulativeAdvantageEngine({
           )}
 
           {!started ? (
-            <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="12" fill="var(--color-ink-400)">
+            <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="12" fill="var(--color-ink-500)">
               {emptyHint}
             </text>
           ) : null}

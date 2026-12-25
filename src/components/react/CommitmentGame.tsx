@@ -275,18 +275,18 @@ export function CommitmentGame({
                 <span
                   className={cx(
                     'font-display text-sm font-semibold',
-                    walled ? 'text-ink-400 line-through' : 'text-ink-800',
+                    walled ? 'text-ink-500 line-through' : 'text-ink-800',
                   )}
                 >
                   {o.name}
                 </span>
                 {isEq ? (
-                  <span className="rounded-pill bg-brand-500 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-white">
+                  <span className="rounded-pill bg-brand-600 px-1.5 py-0.5 text-[0.55rem] font-bold uppercase tracking-wide text-white">
                     {equilibriumLabel}
                   </span>
                 ) : null}
               </div>
-              <p className="mt-0.5 text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">{o.note}</p>
+              <p className="mt-0.5 text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">{o.note}</p>
               <div className="mt-2 flex gap-3 text-xs font-semibold tabular-nums">
                 <span style={{ color: youColor }}>
                   {youLabel} {o.you}
@@ -381,7 +381,7 @@ export function CommitmentGame({
             aria-valuetext={yourFightValueTemplate.replace('{value}', String(yourFight))}
             className="mt-1 h-1.5 w-full cursor-pointer accent-brand-500"
           />
-          <p className="text-[0.6rem] font-medium text-ink-400">
+          <p className="text-[0.6rem] font-medium text-ink-500">
             {youLabel}: {yourFight} &nbsp;·&nbsp; {yieldLabel}: {YOU_YIELD}
           </p>
         </div>
@@ -403,7 +403,7 @@ export function CommitmentGame({
             aria-valuetext={rivalFightValueTemplate.replace('{value}', String(rivalFight))}
             className="mt-1 h-1.5 w-full cursor-pointer accent-accent-500"
           />
-          <p className="text-[0.6rem] font-medium text-ink-400">
+          <p className="text-[0.6rem] font-medium text-ink-500">
             {rivalLabel}: {rivalFight} &nbsp;·&nbsp; {stayAwayLabel}: {RIVAL_STAY}
           </p>
         </div>

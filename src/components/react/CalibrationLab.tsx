@@ -285,7 +285,7 @@ export function CalibrationLab({
                     key={c}
                     type="button"
                     onClick={() => commit(c)}
-                    className="brutal-btn bg-accent-500 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                    className="brutal-btn bg-accent-600 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                   >
                     {c}%
                   </button>
@@ -312,14 +312,14 @@ export function CalibrationLab({
               {[0, 50, 100].map((t) => (
                 <g key={t}>
                   <line x1={PAD_L} y1={yScale(t)} x2={PAD_L + PLOT_W} y2={yScale(t)} stroke="var(--color-ink-100)" strokeWidth="1" />
-                  <text x={PAD_L - 6} y={yScale(t) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-400)">
+                  <text x={PAD_L - 6} y={yScale(t) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">
                     {t}%
                   </text>
                 </g>
               ))}
               {/* x ticks at 50/75/100 */}
               {[50, 75, 100].map((t) => (
-                <text key={t} x={xScale(t)} y={PAD_T + PLOT_H + 14} textAnchor="middle" fontSize="9" fill="var(--color-ink-400)">
+                <text key={t} x={xScale(t)} y={PAD_T + PLOT_H + 14} textAnchor="middle" fontSize="9" fill="var(--color-ink-500)">
                   {t}%
                 </text>
               ))}

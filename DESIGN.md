@@ -50,8 +50,8 @@ Generated as `bg-*`, `text-*`, `border-*`, `ring-*`, `from-*`/`to-*`, etc.
 | `brand-300` | `#e9c19b` | gradient stops, glows |
 | `brand-400` | `#dca06a` | gradient stops, lattice strokes |
 | `brand-500` | `#cf8443` | **primary**, focus ring |
-| `brand-600` | `#b96c2c` | **primary-strong**, default buttons, links |
-| `brand-700` | `#985623` | link hover, active nav |
+| `brand-600` | `#9a5720` | **primary-strong**, default buttons, links |
+| `brand-700` | `#854a1d` | link hover, active nav |
 | `brand-800` | `#79451f` | deep gradient stops |
 | `brand-900` | `#623a1d` | strongest amber |
 | `brand-950` | `#361d0e` | rare, max contrast |
@@ -63,7 +63,7 @@ Generated as `bg-*`, `text-*`, `border-*`, `ring-*`, `from-*`/`to-*`, etc.
 | `accent-300` | `#f4d9a8` |
 | `accent-400` | `#ecc178` |
 | `accent-500` | `#e0a44c` |
-| `accent-600` | `#c5852f` |
+| `accent-600` | `#8d5c18` |
 
 **Ink — text & warm neutrals**
 
@@ -73,8 +73,8 @@ Generated as `bg-*`, `text-*`, `border-*`, `ring-*`, `from-*`/`to-*`, etc.
 | `ink-100` | `#f4f2ee` | dark-surface text |
 | `ink-200` | `#e8e4dd` | borders, dividers |
 | `ink-300` | `#d4cec4` | disabled borders, lattice dots |
-| `ink-400` | `#a8a097` | placeholder |
-| `ink-500` | `#786f66` | muted labels |
+| `ink-400` | `#a8a097` | borders, decorative dividers |
+| `ink-500` | `#6c635b` | muted labels |
 | `ink-600` | `#564f48` | secondary text |
 | `ink-700` | `#3d3833` | **body text** |
 | `ink-800` | `#262220` | headings |
@@ -90,7 +90,7 @@ Generated as `bg-*`, `text-*`, `border-*`, `ring-*`, `from-*`/`to-*`, etc.
 
 Use as `bg-surface`, `bg-surface-muted`, `bg-surface-sunken`.
 
-**Semantic states**: `success` `#2f7d4f`, `warning` `#b07a2a`,
+**Semantic states**: `success` `#286d44`, `warning` `#8c5c16`,
 `danger` `#c0413a` (e.g. `text-success`, `bg-danger`).
 
 ### Typography

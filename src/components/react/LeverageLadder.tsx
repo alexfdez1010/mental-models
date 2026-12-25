@@ -252,7 +252,7 @@ export function LeverageLadder({
           aria-valuetext={`${effort} percent effort`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-brand-500"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{effortLowLabel}</span>
           <span>{effortHighLabel}</span>
         </div>

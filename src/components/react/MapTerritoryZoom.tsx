@@ -279,7 +279,7 @@ export function MapTerritoryZoom({
           aria-describedby={`${reactId}-readout`}
           className="h-6 w-full cursor-pointer accent-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
         />
-        <div className="mt-1 flex justify-between text-[0.65rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="mt-1 flex justify-between text-[0.65rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{steps[0].label}</span>
           <span>{steps[steps.length - 1].label}</span>
         </div>

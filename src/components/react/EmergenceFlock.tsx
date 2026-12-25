@@ -481,7 +481,7 @@ export function EmergenceFlock({
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-pressed={playing}
-            className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white"
+            className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white"
           >
             {playing ? pauseLabel : playLabel}
           </button>

@@ -69,7 +69,7 @@ export function LessonComplete({
           aria-hidden="true"
           className={cx(
             'grid h-9 w-9 shrink-0 place-items-center rounded-pill transition-all duration-300 motion-reduce:transition-none',
-            isFinished ? 'bg-brand-600 text-white scale-100' : 'bg-ink-100 text-ink-400 scale-95',
+            isFinished ? 'bg-brand-600 text-white scale-100' : 'bg-ink-100 text-ink-500 scale-95',
           )}
         >
           <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">

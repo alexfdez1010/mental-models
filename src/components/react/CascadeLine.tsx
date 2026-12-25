@@ -221,8 +221,8 @@ export function CascadeLine({
         ? 'text-brand-600'
         : 'text-accent-600'
       : o === 'A'
-        ? 'bg-brand-500 text-white'
-        : 'bg-accent-500 text-white';
+        ? 'bg-brand-600 text-white'
+        : 'bg-accent-600 text-white';
 
   const optLabel = (o: Opt) => (o === 'A' ? optionALabel : optionBLabel);
 
@@ -260,7 +260,7 @@ export function CascadeLine({
               )}
               style={{ minWidth: '2.1rem' }}
             >
-              <span className="text-[0.5rem] font-bold uppercase tracking-wide text-ink-400">
+              <span className="text-[0.5rem] font-bold uppercase tracking-wide text-ink-500">
                 {i + 1}
               </span>
               {/* private signal */}
@@ -305,7 +305,7 @@ export function CascadeLine({
           {againstSelfLabel}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="text-[0.7rem] font-bold text-ink-400">A/B</span>
+          <span aria-hidden className="text-[0.7rem] font-bold text-ink-500">A/B</span>
           {usedOwnLabel}
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -362,7 +362,7 @@ export function CascadeLine({
             onClick={() => setTruth('A')}
             className={cx(
               'px-3 py-1.5 font-display text-sm font-semibold transition-colors motion-reduce:transition-none',
-              truth === 'A' ? 'bg-brand-500 text-white' : 'bg-surface text-ink-600 hover:bg-surface-sunken',
+              truth === 'A' ? 'bg-brand-600 text-white' : 'bg-surface text-ink-600 hover:bg-surface-sunken',
             )}
           >
             {optionALabel}
@@ -373,7 +373,7 @@ export function CascadeLine({
             onClick={() => setTruth('B')}
             className={cx(
               'px-3 py-1.5 font-display text-sm font-semibold transition-colors motion-reduce:transition-none',
-              truth === 'B' ? 'bg-accent-500 text-white' : 'bg-surface text-ink-600 hover:bg-surface-sunken',
+              truth === 'B' ? 'bg-accent-600 text-white' : 'bg-surface text-ink-600 hover:bg-surface-sunken',
             )}
           >
             {optionBLabel}

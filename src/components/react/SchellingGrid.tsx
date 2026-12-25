@@ -417,14 +417,14 @@ export function SchellingGrid({
           type="button"
           onClick={step}
           disabled={running}
-          className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {stepLabel}
         </button>
         <button
           type="button"
           onClick={() => setRunning((r) => !r)}
-          className="brutal-btn bg-brand-500 px-4 py-2 font-display text-sm text-white"
+          className="brutal-btn bg-brand-600 px-4 py-2 font-display text-sm text-white"
         >
           {running ? pauseLabel : runLabel}
         </button>

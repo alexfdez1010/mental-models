@@ -239,7 +239,7 @@ export function KellyGrowthCurve({
               strokeWidth="1"
               strokeDasharray="2 3"
             />
-            <text x={PAD_L + PLOT_W} y={yZero - 3} textAnchor="end" fontSize="7.5" fill="var(--color-ink-400)">
+            <text x={PAD_L + PLOT_W} y={yZero - 3} textAnchor="end" fontSize="7.5" fill="var(--color-ink-500)">
               {zeroLabel}
             </text>
 
@@ -308,7 +308,7 @@ export function KellyGrowthCurve({
             {/* zone annotations */}
             {hasEdge ? (
               <>
-                <text x={px(fStar / 2)} y={PAD_T + PLOT_H + 18} textAnchor="middle" fontSize="7" fill="var(--color-ink-400)">
+                <text x={px(fStar / 2)} y={PAD_T + PLOT_H + 18} textAnchor="middle" fontSize="7" fill="var(--color-ink-500)">
                   {underLabel}
                 </text>
                 <text
@@ -316,7 +316,7 @@ export function KellyGrowthCurve({
                   y={PAD_T + PLOT_H + 18}
                   textAnchor="middle"
                   fontSize="7"
-                  fill="var(--color-ink-400)"
+                  fill="var(--color-ink-500)"
                 >
                   {overLabel}
                 </text>
@@ -330,7 +330,7 @@ export function KellyGrowthCurve({
             <text x={PAD_L + PLOT_W} y={CH - 10} textAnchor="end" fontSize="8.5" fontWeight="700" fill="var(--color-ink-500)">
               {axisFractionLabel}
             </text>
-            <text x={PAD_L} y={CH - 10} textAnchor="start" fontSize="7.5" fill="var(--color-ink-400)">
+            <text x={PAD_L} y={CH - 10} textAnchor="start" fontSize="7.5" fill="var(--color-ink-500)">
               0%
             </text>
           </svg>

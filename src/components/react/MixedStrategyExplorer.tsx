@@ -257,10 +257,10 @@ export function MixedStrategyExplorer({
           ) : null}
 
           {/* Axis labels + ticks */}
-          <text x={PAD_L} y={H - PAD_B + 16} textAnchor="middle" fontSize="10" fill="var(--color-ink-400)">
+          <text x={PAD_L} y={H - PAD_B + 16} textAnchor="middle" fontSize="10" fill="var(--color-ink-500)">
             0%
           </text>
-          <text x={W - PAD_R} y={H - PAD_B + 16} textAnchor="middle" fontSize="10" fill="var(--color-ink-400)">
+          <text x={W - PAD_R} y={H - PAD_B + 16} textAnchor="middle" fontSize="10" fill="var(--color-ink-500)">
             100%
           </text>
           <text x={(PAD_L + W - PAD_R) / 2} y={H - 8} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--color-ink-500)">

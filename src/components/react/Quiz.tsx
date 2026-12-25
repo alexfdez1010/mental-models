@@ -286,7 +286,7 @@ export function Quiz({
             </button>
           </div>
           {!answeredCurrent && (
-            <p className="mt-2 text-right text-xs text-ink-400">
+            <p className="mt-2 text-right text-xs text-ink-500">
               {gateLabel}
             </p>
           )}

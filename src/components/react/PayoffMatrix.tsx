@@ -342,7 +342,7 @@ export function PayoffMatrix({
                     ) : null}
                     <span className="flex items-center justify-center gap-1.5">
                       <Payoff r={r} c={c} who="row" ringed={rowBest[c].includes(r)} />
-                      <span aria-hidden className="text-ink-300">/</span>
+                      <span aria-hidden className="text-ink-500">/</span>
                       <Payoff r={r} c={c} who="col" ringed={colBest[r].includes(c)} />
                     </span>
                   </td>

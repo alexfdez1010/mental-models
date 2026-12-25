@@ -206,7 +206,7 @@ export function CompoundingCurve({
                 strokeWidth="1"
                 strokeDasharray="2 4"
               />
-              <text x={PAD_L - 6} y={model.sy(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-400)">
+              <text x={PAD_L - 6} y={model.sy(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">
                 {fmt(v)}
               </text>
             </g>

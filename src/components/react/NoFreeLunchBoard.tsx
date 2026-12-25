@@ -211,7 +211,7 @@ export function NoFreeLunchBoard({
                 isCurrent ? 'ring-2 ring-brand-500' : '',
               )}
             >
-              <div className="mb-1 text-center text-[0.55rem] font-semibold uppercase tracking-wide text-ink-400">
+              <div className="mb-1 text-center text-[0.55rem] font-semibold uppercase tracking-wide text-ink-500">
                 {worldLabel(wi + 1)}
               </div>
               <div className="flex gap-0.5">
@@ -254,7 +254,7 @@ export function NoFreeLunchBoard({
 
       {/* Strategy running-average bars */}
       <div className="mt-4 overflow-hidden rounded-card border border-ink-100 bg-surface-sunken p-3">
-        <div className="mb-2 flex items-center justify-between text-[0.6rem] font-bold uppercase tracking-wide text-ink-400">
+        <div className="mb-2 flex items-center justify-between text-[0.6rem] font-bold uppercase tracking-wide text-ink-500">
           <span>{averageHeading}</span>
           <span>{thisWorldHeading}</span>
         </div>
@@ -285,7 +285,7 @@ export function NoFreeLunchBoard({
                     {done > 0 ? fmt(s.avg) : '—'}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs italic text-ink-400">{s.blurb}</p>
+                <p className="mt-0.5 text-xs italic text-ink-500">{s.blurb}</p>
               </li>
             );
           })}

@@ -246,7 +246,7 @@ export function MapDriftScrubber({
           aria-valuetext={step.label}
           className="h-2 w-full cursor-pointer appearance-none rounded-pill bg-surface-sunken accent-brand-600"
         />
-        <div className="mt-1 flex justify-between text-[0.65rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="mt-1 flex justify-between text-[0.65rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{steps[0].label}</span>
           <span>{steps[steps.length - 1].label}</span>
         </div>

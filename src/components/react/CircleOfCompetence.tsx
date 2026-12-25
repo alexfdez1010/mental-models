@@ -289,7 +289,7 @@ export function CircleOfCompetence({
               className="mt-2 w-full accent-brand-600"
               aria-label={`${sliderLabel} (${domain.name})`}
             />
-            <span className="mt-1 flex justify-between text-[0.65rem] font-semibold uppercase tracking-wide text-ink-400">
+            <span className="mt-1 flex justify-between text-[0.65rem] font-semibold uppercase tracking-wide text-ink-500">
               <span>{narrowLabel}</span>
               <span>{wideLabel}</span>
             </span>
@@ -318,7 +318,7 @@ export function CircleOfCompetence({
               </p>
               <ul className="mt-2 space-y-1.5">
                 {items.length === 0 ? (
-                  <li className="text-sm text-ink-400">—</li>
+                  <li className="text-sm text-ink-500">—</li>
                 ) : (
                   items.map((p) => (
                     <li key={`${reactId}-${zone}-${p.n}`} className="text-sm text-ink-700">

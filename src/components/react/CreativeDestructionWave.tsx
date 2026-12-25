@@ -358,7 +358,7 @@ export function CreativeDestructionWave({
           aria-valuetext={`${rate} of 10`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-success"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{rateLowLabel}</span>
           <span>{rateHighLabel}</span>
         </div>
@@ -383,7 +383,7 @@ export function CreativeDestructionWave({
           aria-valuetext={`${moat} of 10`}
           className="mt-1 h-1.5 w-full cursor-pointer accent-danger"
         />
-        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+        <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
           <span>{moatLowLabel}</span>
           <span>{moatHighLabel}</span>
         </div>

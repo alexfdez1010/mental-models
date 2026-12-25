@@ -260,7 +260,7 @@ export function ElasticityExplorer({
             aria-valuetext={`${format(elasticity)} — ${verdict}`}
             className="mt-1 h-1.5 w-full cursor-pointer accent-brand-600"
           />
-          <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-400">
+          <div className="flex justify-between text-[0.6rem] font-medium uppercase tracking-wide text-ink-500">
             <span>{inelasticLabel}</span>
             <span>{elasticLabel}</span>
           </div>

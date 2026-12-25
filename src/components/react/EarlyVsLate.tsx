@@ -188,7 +188,7 @@ export function EarlyVsLate({
           {gridLines.map((v, i) => (
             <g key={i}>
               <line x1={PAD_L} y1={model.sy(v)} x2={PAD_L + PLOT_W} y2={model.sy(v)} stroke="var(--color-ink-200)" strokeWidth="1" strokeDasharray="2 4" />
-              <text x={PAD_L - 6} y={model.sy(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-400)">
+              <text x={PAD_L - 6} y={model.sy(v) + 3} textAnchor="end" fontSize="9" fill="var(--color-ink-500)">
                 {fmt(v)}
               </text>
             </g>

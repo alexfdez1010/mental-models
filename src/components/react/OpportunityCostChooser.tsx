@@ -179,7 +179,7 @@ export function OpportunityCostChooser({
       ) : null}
 
       {scenarios.length > 1 ? (
-        <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-ink-400">
+        <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-ink-500">
           {stepLabel.replace('{n}', String(step + 1)).replace('{total}', String(scenarios.length))}
         </p>
       ) : null}
@@ -271,13 +271,13 @@ export function OpportunityCostChooser({
             {analysis.rest.length ? (
               <div className="mt-3">
                 <p className="text-[0.65rem] font-bold uppercase tracking-wide text-ink-500">
-                  {alsoLabel} <span className="font-normal normal-case text-ink-400">— {alsoHint}</span>
+                  {alsoLabel} <span className="font-normal normal-case text-ink-500">— {alsoHint}</span>
                 </p>
                 <ul className="mt-1 space-y-0.5">
                   {analysis.rest.map((opt, i) => (
                     <li key={`${reactId}-rest-${i}`} className="text-sm text-ink-500">
                       {opt.label}{' '}
-                      <span className="text-ink-400">({fmt(opt.value, scenario.unit)})</span>
+                      <span className="text-ink-500">({fmt(opt.value, scenario.unit)})</span>
                     </li>
                   ))}
                 </ul>

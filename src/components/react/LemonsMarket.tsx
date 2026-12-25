@@ -237,7 +237,7 @@ export function LemonsMarket({
               className={cx(
                 'flex aspect-square items-center justify-center rounded-md text-[0.6rem] font-bold tabular-nums',
                 tween,
-                on ? cx(t.bg, t.text) : 'border border-dashed border-ink-300 bg-surface-sunken text-ink-300 opacity-60',
+                on ? cx(t.bg, t.text) : 'border border-dashed border-ink-300 bg-surface-sunken text-ink-500',
               )}
             >
               {on ? q : '—'}
@@ -271,7 +271,7 @@ export function LemonsMarket({
           );
         })}
       </div>
-      <div className="mt-1 flex justify-between text-[0.65rem] text-ink-400">
+      <div className="mt-1 flex justify-between text-[0.65rem] text-ink-500">
         <span>round 0</span>
         <span>
           {roundLabel.toLowerCase()} {lastRound}
@@ -360,7 +360,7 @@ export function LemonsMarket({
               className={cx(
                 'rounded-pill border-2 px-3 py-1.5 text-xs font-semibold transition-colors motion-reduce:transition-none',
                 on
-                  ? 'border-accent-500 bg-accent-500 text-white'
+                  ? 'border-accent-600 bg-accent-600 text-white'
                   : 'border-ink-200 bg-surface text-ink-600 hover:border-accent-300',
               )}
             >

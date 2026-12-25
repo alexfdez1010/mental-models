@@ -287,7 +287,7 @@ export function CoevolutionRace({
             aria-hidden
           />
         </div>
-        <p className="mt-1 text-center text-[0.65rem] font-semibold uppercase tracking-wide text-ink-400">
+        <p className="mt-1 text-center text-[0.65rem] font-semibold uppercase tracking-wide text-ink-500">
           {evenLabel}
         </p>
       </div>
@@ -299,7 +299,7 @@ export function CoevolutionRace({
             type="button"
             onClick={() => setPlaying((p) => !p)}
             disabled={atEnd && !playing}
-            className="brutal-btn bg-accent-500 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="brutal-btn bg-accent-600 px-4 py-2 font-display text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {playing ? pauseLabel : playLabel}
           </button>
@@ -310,7 +310,7 @@ export function CoevolutionRace({
           disabled={atEnd}
           className={cx(
             'inline-flex items-center rounded-pill px-3 py-2 font-display text-sm font-semibold text-ink-600 ring-1 ring-inset ring-ink-300 transition-colors hover:bg-surface-sunken motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50',
-            reduced ? 'brutal-btn bg-accent-500 text-white ring-0 hover:bg-accent-600' : '',
+            reduced ? 'brutal-btn bg-accent-600 text-white ring-0 hover:bg-accent-600' : '',
           )}
         >
           {stepLabel}

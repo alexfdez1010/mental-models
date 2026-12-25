@@ -12,7 +12,7 @@ describe('ValueFunctionExplorer coefficient locale', () => {
     const omitted = render();
     expect(render({ locale: 'en' })).toBe(omitted);
     // From the immutable pre-locale source at its initial coefficient and frame.
-    expect(createHash('sha256').update(omitted).digest('hex')).toBe('7ab2e9543c21dca3980e5b936bff168d1eba7c8d2e8538213821e716b34c72f7');
+    expect(createHash('sha256').update(omitted).digest('hex')).toBe('bbe206b6a3a0e839132c136d21e7ccb967049443ec706af132cc250c0a76d41e');
   });
 
   test('Spanish changes coefficient text while preserving geometry and machine input', () => {

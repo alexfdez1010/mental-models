@@ -422,7 +422,7 @@ export function DoseResponseExplorer({
               onClick={() => setChronic(false)}
               className={cx(
                 'px-3 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none',
-                !chronic ? 'bg-brand-500 text-white' : 'bg-surface text-ink-600 hover:bg-surface-sunken',
+                !chronic ? 'bg-brand-600 text-white' : 'bg-surface text-ink-600 hover:bg-surface-sunken',
               )}
             >
               {intermittentLabel}
