@@ -4,7 +4,7 @@ description: "Watch several mental models fire at once on a real decision — a 
 topic: "en/combining-models-latticework"
 order: 5
 minutes: 13
-updated: 2026-07-04
+updated: 2026-12-25
 ---
 
 import { MCQ, Quiz, Callout, DecisionDesk } from '@/components/react';
@@ -19,11 +19,20 @@ The goal of this lesson isn't to memorise the bank-run answer. It's to feel the 
 
 ## The case: a bank run
 
-Here's your situation. It's a Tuesday. A rumour is going around — a friend-of-a-friend, a jittery post online — that your bank is "in trouble." You walk past a branch and there's a queue out the door, maybe forty people, shuffling, checking phones. Your entire savings are in that bank.
+Here's an illustrative scenario. It's a Tuesday. A rumour is spreading — a friend-of-a-friend, a jittery post online — that your regional bank is "in trouble." You walk past a branch and there's a queue of roughly forty people out the door, checking phones.
+
+Before your gut decides, put the **actual balance-sheet numbers** on the table:
+- **Total bank deposits:** \$500 million.
+- **Liquid reserve ratio:** 12% (\$60 million in cash and immediately marketable securities; the other 88% is locked in long-term loans).
+- **Deposit insurance cap:** \$100,000 per depositor (illustrative statutory limit).
+- **Uninsured deposit share:** 45% of total deposits (\$225 million sits in accounts above the \$100,000 cap).
+- **Your personal position (two cases to compare):**
+  - **Case A (fully insured):** Your total savings at the bank are **\$80,000** (uninsured exposure $U = 0$).
+  - **Case B (partially uninsured):** Your total savings at the bank are **\$250,000** (uninsured exposure $U = 150{,}000$, i.e. \$150,000 above the cap).
 
 The question is brutally simple: **do you pull your money out right now, or do you hold?**
 
-Your gut has an answer already. Ignore it. Instead, let's run the lattice — deliberately pointing one model after another at the same queue — and see what each one *sees*.
+Ignore your gut. Let's run the lattice — pointing one model after another at the same queue — and see what each lens *sees* and where the math flips the verdict.
 
 <MCQ
   client:visible
@@ -64,13 +73,20 @@ Why is the queue itself such a powerful signal? Because of **social proof** — 
 
 ### Lens 5 — Critical mass: is there a tipping point?
 
-Does a little bit of running matter? **Critical mass** says: below a threshold, no; above it, catastrophically yes. A few nervous withdrawals get absorbed and the rumour fizzles. But past some tipping fraction, the reinforcing loop overwhelms the bank's cash buffer and the run "goes critical" — it sweeps through the whole depositor base fast. Lens 5 reframes the decision as *timing*: the cost of running is low, the cost of holding is low — right up until the instant it isn't, and there's no gentle middle.
+Does a little bit of running matter? **Critical mass** says: below a threshold, no; above it, catastrophically yes. Here the balance sheet gives you the exact tipping point: with a **12% liquid reserve ratio** (\$60 million) and **45% uninsured deposits** (\$225 million), the bank absorbs small nervous outflows easily — until cumulative withdrawals cross **12% of total deposits** (which takes just $60 / 225 \approx 26.7\%$ of uninsured deposits leaving). Past that 12% line, the bank runs out of liquid cash, must fire-sell loans at a discount, and the run "goes critical." Lens 5 reframes the decision as *timing* against a measurable liquidity wall.
 
-### Lens 6 — Base rates: how often does this actually end in ruin?
+### Lens 6 — Base rates & expected value: what flips hold to run?
 
-Time for a **CHECK**. Base rates ask the boring, powerful question: **of all the times a situation like this has occurred, how often did the bad outcome happen?**
+Time for a **CHECK**. Base rates ask: **of all times a regional bank rumour circulates, how often do depositors actually lose principal?** Most rumours fizzle by Thursday, and deposits up to the **\$100,000 insurance cap** are covered even if the bank fails.
 
-Most bank rumours are just rumours — they fizzle by Thursday. And in most modern systems, deposits up to a limit are *insured*, meaning even a genuine failure doesn't cost you your covered savings. So the base rate of "I lose my insured money because I held" is low. Lens 6 leans firmly toward **hold**, and it's directly contradicting the four lenses above it. Good — that contradiction is a feature.
+Now compute the **expected-value flip threshold** comparing Case A and Case B. Suppose withdrawing today costs \$400 in friction (lost workday, broken term-deposit interest, wire fees), and if the bank fails, uninsured balances take an illustrative **30% haircut**:
+
+- **Case A (\$80,000 deposit, fully insured, $U = 0$):** Principal loss if the bank fails is \$0 (plus, say, \$100 in temporary 3-day liquidity inconvenience). Even at a high failure probability $p_{\text{fail}} = 20\%$, expected loss from holding is $0.20 \times 100 = 20$ (\$20), far below the \$400 cost of running. **Hold** dominates.
+- **Case B (\$250,000 deposit, \$150,000 uninsured):** Haircut loss if the bank fails is $0.30 \times 150{,}000 = 45{,}000$ (\$45,000). Holding loses to running as soon as expected loss exceeds the \$400 friction cost:
+
+$$p_{\text{fail}} \times 45{,}000 > 400 \implies p_{\text{fail}} > \frac{400}{45{,}000} \approx 0.89\%$$
+
+Look at that stark flip: for the **uninsured** depositor, even a **1% chance of failure** ($p_{\text{fail}} > 0.89\%$) makes moving the uninsured \$150,000 positive expected value — while leaving the insured \$100,000 untouched. Lens 6 doesn't just lean **hold**; it gives you the exact threshold where **hold** flips to **move uninsured excess**.
 
 ### Lens 7 — Second-order thinking: and then what?
 
@@ -88,8 +104,8 @@ Here's the whole reading in one grid. This table *is* the lattice for this probl
 | **Game theory** | Coordination trap; "all run" is self-fulfilling | **Run (if crowd runs)** |
 | **Feedback loops** | Each withdrawal weakens bank → more withdrawals | **Run** |
 | **Social proof** | Visible queue signals "smart people are leaving" | **Run** |
-| **Critical mass** | Past a tipping point the run sweeps fast | **Run (timing)** |
-| **Base rates** | Most rumours fizzle; deposits usually insured | **Hold** |
+| **Critical mass** | Outflows crossing the 12% liquid reserve (\$60M, or 26.7% of uninsured deposits) tip the bank | **Run (timing)** |
+| **Base rates & EV** | Insured deposits (\$80k) stay safe; uninsured excess (\$150k) flips to run above $p_{\text{fail}} = 0.89\%$ | **Hold (insured) / Trim (uninsured)** |
 | **Second-order** | If all run, the run *causes* the collapse | **Hold** |
 
 Look at the shape. Five lenses **STACK** toward *run* — and that stacking is real; it's exactly why bank runs happen and why they're so hard to stop. But two lenses — base rates and second-order thinking — **CHECK** against them, pointing the other way for reasons that are *also* real.
@@ -126,7 +142,11 @@ Reading a table is passive. Flip the lenses yourself. Below, each lens is a swit
   ]}
 />
 
-The point of playing with it: there's no toggle that makes the tension disappear. The lattice's job isn't to hand you comfort — it's to make sure both the pressure to run *and* the reasons not to are on the table at the same time, so you decide with your eyes open.
+The point of playing with it — and how to read the **pull weights** in the desk above: the four run-lenses carry pulls of `+0.8`, `+0.7`, `+0.6`, and `+0.5` (sum `+2.6`), while the two CHECK lenses carry `-0.6` and `-0.7` (sum `-1.3`). Those weights encode the *generic structural tension* facing an **uninsured** depositor (net `+1.3` lean toward running). Now plug in your personal balance sheet:
+- If you are **Case A (\$80,000, fully insured)**, deposit insurance neutralizes the `+0.8` Incentives pull and the `+0.5` Critical-mass urgency for your own money — flipping the desk cleanly to **Hold**.
+- If you are **Case B (\$250,000, \$150,000 uninsured)**, the `+0.8` Incentives pull is real above $p_{\text{fail}} = 0.89\%$, so the calibrated action isn't panic — it's **moving only the uninsured \$150,000** while leaving the insured \$100,000 in place.
+
+The lattice's job isn't to hand you comfort — it's to put both the structural tension *and* your personal flip threshold on the table so you decide with your eyes open.
 
 ## The meta-skill: choosing which models fit
 
@@ -161,65 +181,81 @@ Reach for the full interrogation-and-tabulate procedure when a decision is (a) i
 
 ## A second, transfer mini-case
 
-A method that only works on the example it was taught with is a party trick. Let's prove the procedure transfers by pointing it — quickly — at a completely different situation.
+A method that only works on the example it was taught with is a party trick. Let's prove the procedure transfers — *with numbers* — by pointing it at a completely different decision.
 
-**The case:** you're offered a job at an early-stage startup. Lower salary than your current gig, a pile of stock options, a founder who's magnetic in the interview, and a product that's "about to explode." Take it or stay put?
+**Illustrative scenario:** You currently earn **\$140,000/year** in a stable role. An early-stage startup offers you **\$110,000/year** (a **-\$30,000/year salary gap**, or **-\$120,000** over a 4-year vesting horizon) plus **0.50% equity** (projected at **0.30% net** after future funding dilution). The founder is magnetic and says the product is "about to explode." Take it or stay put?
 
-Run the interrogation questions and the lenses fall out:
+Run the interrogation questions and put the base-rate exit math on the table (illustrative 4-to-7-year early-stage reference class):
+- **75% probability** of failure or acqui-hire → equity worth \$0.
+- **20% probability** of a modest \$50M exit → your 0.30% net stake pays \$150,000.
+- **5% probability** of a breakout \$400M exit → your 0.30% net stake pays \$1,200,000.
 
-| Lens | What it sees | Leans |
+$$\text{EV}_{\text{equity}} = 0.75(0) + 0.20(150{,}000) + 0.05(1{,}200{,}000) = 0 + 30{,}000 + 60{,}000 = 90{,}000$$
+
+That is **\$90,000** in expected equity value against **-\$120,000** in foregone cash salary:
+
+$$\text{EV}_{\text{net}} = 90{,}000 - 120{,}000 = -30{,}000$$
+
+That leaves a net financial expected value of **-\$30,000 over 4 years**:
+
+| Lens | What it sees (with numbers) | Leans |
 |---|---|---|
-| **Incentives** | The founder is incentivised to sell you the dream; your interviewer's job is recruiting, not disclosure | **Discount the pitch** |
-| **Base rates** | Most early-stage startups fail; most option grants end up worth zero | **Stay / discount** |
-| **Asymmetry & optionality** | Downside is capped (you can leave; salary is a floor); upside if it hits is huge | **Lean take** |
-| **Second-order thinking** | If it fails, what's the résumé and network worth afterward? Sometimes a lot | **Lean take** |
-| **Social proof** | "Everyone great is joining" may be manufactured hype, not signal | **Discount** |
+| **Incentives** | Founder is incentivised to pitch the 5% breakout as if it were 50%; recruiting isn't disclosure | **Discount the pitch** |
+| **Base rates & EV** | 75% zero-value rate yields \$90k equity EV vs. -\$120k salary gap (-\$30k net financial EV) | **Stay / negotiate** |
+| **Asymmetry & optionality** | Cash downside is capped at -\$30k/yr (you can exit early); 5% tail pays \$1.2M | **Lean take (if buffer holds)** |
+| **Second-order thinking** | If the role lifts your post-startup market pay by +\$15k/yr for 4 years (+\$60k), total EV flips to +\$30k | **Lean take** |
+| **Social proof** | "Everyone great is joining" has low likelihood ratio unless backed by retention/revenue data | **Discount** |
 
-Same procedure, entirely different content — and again the lenses don't agree, which is the whole value. Base rates and skepticism about the pitch **CHECK** the founder's stacked optimism; asymmetry and second-order effects reveal that the *downside* is smaller than it feels while the *upside* is real. The lattice doesn't tell you to take the job. It tells you the honest decision is about your appetite for a capped-downside, low-base-rate, high-upside bet — which is a far better question than "is the founder inspiring?"
+**What flips the verdict (three concrete thresholds):**
+1. **Negotiate equity:** Raising net post-dilution stake from 0.30% to **0.40%** lifts $\text{EV}_{\text{equity}}$ to \$120,000 (financial break-even); **0.50% net** pushes it to +\$30,000.
+2. **Diagnostic traction:** If verifiable revenue growth justifies raising breakout odds from 5% to **8%** (failure drops to 72%), $\text{EV}_{\text{equity}}$ climbs to \$126,000 (**+\$6,000 net EV**).
+3. **Second-order career value + margin of safety:** A credible +\$15,000/year career step-up (+\$60,000 over 4 years) flips net EV from -\$30,000 to **+\$30,000** — *only if* your personal cash buffer covers the -\$30,000/year gap without financial distress.
+
+Same procedure, entirely different domain — and instead of asking "is the founder inspiring?", you now know the exact dollar and probability thresholds that turn a no into a yes.
 
 <Quiz
   client:visible
   title="Recap: running and building a lattice"
   questions={[
     {
-      question: "In the bank-run analysis, five lenses leaned toward 'run' and two toward 'hold'. What's the right way to describe that output?",
+      question: "In the bank-run case ($100,000 insurance cap, $400 withdrawal friction, 30% haircut on uninsured balances), why do Case A ($80,000) and Case B ($250,000) reach opposite verdicts?",
       options: [
-        { text: "A flagged tension: strong local pressure to run, checked by a low base rate of true loss and a second-order warning that running is self-defeating.", correct: true },
-        { text: "A clear five-to-two majority, so you run — the models voted." },
-        { text: "A contradiction that means the models are broken and should be discarded." },
-        { text: "Proof that mental models are useless because they disagree." },
+        { text: "Case A has $0 uninsured risk so hold dominates; Case B risks $45,000, flipping to move excess above 0.89% failure odds.", correct: true },
+        { text: "Case A has five lenses voting to run while Case B has two lenses voting to hold, so simple majority decides each case." },
+        { text: "Both depositors face identical expected losses because deposit insurance stops working whenever a queue forms outside." },
+        { text: "Case B should hold regardless of failure probability because withdrawing always destroys more value than a 30% haircut." },
       ],
-      explanation: "Models aren't votes. The two CHECK lenses (base rates, second-order) don't lose to a headcount — they surface exactly what the stacked run-lenses miss. The honest output is a flagged tension, not a majority verdict.",
+      explanation: "Models aren't votes — they point you to the decisive threshold. With $150,000 uninsured and a 30% haircut ($45,000 potential loss), even a 1% chance of failure ($450 expected loss) exceeds the $400 friction cost, flipping the uninsured excess to withdraw while the $100,000 insured slice stays safe.",
     },
     {
-      question: "Why is the bank run described as a tragedy rather than just a mistake?",
+      question: "In the illustrative startup offer (-$120,000 cash over 4 years, 0.30% net equity, 75% fail / 20% $50M / 5% $400M), financial EV is -$30,000. Which single change flips financial EV positive?",
       options: [
-        { text: "Because the move that's individually rational — pull your money to be safe — is collectively ruinous when everyone does it.", correct: true },
-        { text: "Because the depositors are all being irrational and panicking for no reason." },
-        { text: "Because banks are legally required to fail whenever a queue forms." },
-        { text: "Because there is no way any lens could have predicted it." },
+        { text: "Negotiating net post-dilution equity from 0.30% up to 0.50%, raising expected equity value to $150,000 (+$30,000 net).", correct: true },
+        { text: "Listening to a more inspiring product demo from the founder without changing the exit base rates or equity percentage." },
+        { text: "Counting the 20% modest-exit payoff twice because social proof suggests several strong engineers are also interviewing." },
+        { text: "Ignoring the 4-year vesting period and comparing total equity value against only a single year of the $30,000 salary cut." },
       ],
-      explanation: "Second-order thinking exposes the tragedy: each person's protective withdrawal is reasonable, yet the sum of those reasonable moves causes the very collapse everyone feared. Rational individuals, ruinous collective outcome.",
+      explanation: "At 0.30% net equity, EV = 0.20($150k) + 0.05($1.2M) = $90k vs. -$120k cash = -$30k. Raising net equity to 0.50% scales EV to $150k (+$30k net). Alternatively, raising breakout odds to 8% or counting a credible +$15k/yr career premium also flips the sign.",
     },
     {
       question: "You face a novel situation and genuinely can't tell which discipline it belongs to, who the real players are, or what the base rate is. What does the latticework say to do?",
       options: [
-        { text: "Treat the confusion as a signal you're outside your circle of competence — defer, get a specialist, or bound the downside.", correct: true },
-        { text: "Pick six impressive-sounding models and build a confident table anyway." },
-        { text: "Always default to the incentives lens; it works everywhere." },
-        { text: "Abandon mental models entirely and just guess." },
+        { text: "Treat the confusion as a circle-of-competence alarm — defer, bring in a specialist, or tightly cap your downside.", correct: true },
+        { text: "Pick six impressive-sounding models from different fields and assign rough pull weights until the needle picks a side." },
+        { text: "Default automatically to the incentives lens because payoff tables remove the need to know domain base rates." },
+        { text: "Abandon structured decision tools completely and rely on whichever fast intuition felt strongest in the first minute." },
       ],
       explanation: "Not being able to tell which lenses apply is the circle-of-competence alarm. A slick multi-model story built on a domain you don't understand is a decorated guess. The wise move is to notice the static and limit your exposure.",
     },
     {
       question: "Which interrogation question is most likely to summon GAME THEORY as a relevant lens?",
       options: [
-        { text: "'Who are the players, and does my best move depend on what they do?'", correct: true },
-        { text: "'What is flowing or accumulating over time?'" },
-        { text: "'Of all the times this happened, how did it usually end?'" },
-        { text: "'What discipline does this live in — physics or biology?'" },
+        { text: "'Who are the other players, and does my best move flip depending on what they choose to do?'", correct: true },
+        { text: "'What stock is draining or accumulating over time, and does outflow accelerate the next outflow?'", },
+        { text: "'Across all historical cases in this reference class, how often did the bad outcome actually occur?'", },
+        { text: "'What is my personal margin of safety if I lose 100% of the capital exposed to this single bet?'", },
       ],
-      explanation: "Game theory is about interdependent choices. The moment two or more agents' best moves hinge on each other, you're in a game — which is exactly what 'who are the players and does my move depend on theirs?' detects.",
+      explanation: "Game theory is about interdependent choices. The moment two or more agents' best moves hinge on each other — like depositors watching depositors — you're in a game, which is what that question detects.",
     },
   ]}
 />
