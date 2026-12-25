@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cx } from '@/components/react/cx';
 import {
   applyFiltersToUrl,
@@ -125,6 +125,13 @@ export interface CourseGraphProps {
   allTagsLabel?: string;
   /** Badge text shown on a planned-but-unbuilt (`comingSoon`) course node. */
   comingSoonLabel?: string;
+  /** Screen-reader prefix for a course's prerequisites (e.g. `'Requires'`). */
+  requiresLabel?: string;
+  /**
+   * Screen-reader status template announced after filter changes. `{n}` is
+   * replaced with the visible course count, e.g. `'Showing {n} courses'`.
+   */
+  filterStatusLabel?: string;
   /** Extra classes merged onto the root element. */
   className?: string;
 }
@@ -335,11 +342,14 @@ export function CourseGraph({
   tagsLabel = 'Paths',
   allTagsLabel = 'All paths',
   comingSoonLabel = 'Coming soon',
+  requiresLabel = 'Requires',
+  filterStatusLabel = 'Showing {n} courses',
   className,
 }: CourseGraphProps) {
+  const idPrefix = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   // One DOM ref per card, keyed by slug, so we can measure centers for edges.
-  // A built course is an <a>; a coming-soon node is a <div> — both HTMLElement.
+  // A built course is an <a>; a coming-soon node is an <article> — both HTMLElement.
   const cardRefs = useRef(new Map<string, HTMLElement>());
   const [edges, setEdges] = useState<EdgePath[]>([]);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
@@ -365,6 +375,9 @@ export function CourseGraph({
   // reconcile from the URL on mount — and stay in sync on back/forward.
   const [levels, setLevels] = useState<Difficulty[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+  // Only announce filter counts after a user-initiated filter interaction so
+  // initial page load and URL hydration do not interrupt screen readers.
+  const [hasFiltered, setHasFiltered] = useState(false);
   const validTags = useMemo(() => tagOptions.map((o) => o.tag), [tagOptions]);
   useEffect(() => {
     const fromUrl = () => {
@@ -380,6 +393,7 @@ export function CourseGraph({
   // Persist both selections to the URL without growing history, so the view
   // survives refresh and is shareable. Empty selections drop their param.
   const persistFilters = useCallback((nextLevels: Difficulty[], nextTags: string[]) => {
+    setHasFiltered(true);
     setLevels(nextLevels);
     setTags(nextTags);
     if (typeof window === 'undefined') return;
@@ -401,12 +415,25 @@ export function CourseGraph({
     [levels, tags, validTags, persistFilters],
   );
 
+  // Map every course slug to its localized title from the full `nodes` array so
+  // filtered views still expose hidden prerequisites in assistive text.
+  const titleBySlug = useMemo(
+    () => new Map(nodes.map((n) => [n.slug, n.title])),
+    [nodes],
+  );
+
   // Only the courses surviving both filters feed the layout. Edges to filtered
   // -out prerequisites are simply skipped (measure() guards on the visible set).
   const visibleNodes = useMemo(
     () => nodes.filter((n) => matchesFilters(n, levels, tags)),
     [nodes, levels, tags],
   );
+
+  const filterStatusMessage = hasFiltered
+    ? visibleNodes.length === 0
+      ? emptyLabel
+      : filterStatusLabel.replace('{n}', String(visibleNodes.length))
+    : '';
 
   const layers = computeLayers(visibleNodes);
   const maxLayer = visibleNodes.reduce((m, n) => Math.max(m, layers.get(n.slug) ?? 0), 0);
@@ -537,6 +564,10 @@ export function CourseGraph({
         <figcaption className="mb-8 max-w-3xl text-sm leading-relaxed text-ink-600">{caption}</figcaption>
       ) : null}
 
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {filterStatusMessage}
+      </div>
+
       {visibleNodes.length === 0 ? (
         <p className="py-12 text-center text-ink-500">{emptyLabel}</p>
       ) : null}
@@ -593,15 +624,27 @@ export function CourseGraph({
                   };
                   const itemClass = 'm-0 min-w-0 w-[calc((100%-1rem)/2)] max-w-40 p-0 sm:w-56 sm:max-w-none';
                   const cardClass = 'brutal relative flex h-full w-full flex-col p-3.5 max-[359px]:p-3 sm:p-4';
+                  const seenDeps = new Set<string>();
+                  const prereqTitles: string[] = [];
+                  for (const dep of n.dependencies ?? []) {
+                    if (dep === n.slug || seenDeps.has(dep)) continue;
+                    const title = titleBySlug.get(dep);
+                    if (!title) continue;
+                    seenDeps.add(dep);
+                    prereqTitles.push(title);
+                  }
+                  const prereqText =
+                    prereqTitles.length > 0 ? `${requiresLabel}: ${prereqTitles.join(', ')}` : null;
 
                   if (n.comingSoon) {
+                    const headingId = `${idPrefix}-heading-${n.slug}`;
                     return (
                       <li key={n.slug} className={itemClass}>
-                        <div
+                        <article
                           ref={setRef}
+                          aria-labelledby={headingId}
                           title={`${n.title} · ${comingSoonLabel}`}
-                          aria-label={`${n.title} · ${comingSoonLabel}`}
-                          className={cx(cardClass, 'border-dashed opacity-70', edge)}
+                          className={cx(cardClass, 'border-dashed', edge)}
                         >
                           <div className="mb-3 flex items-center justify-between gap-2">
                             <span className={cx('grid h-7 w-7 shrink-0 place-items-center rounded-card text-base grayscale sm:h-9 sm:w-9 sm:text-xl', tint)} aria-hidden="true">
@@ -613,9 +656,12 @@ export function CourseGraph({
                               </span>
                             ) : null}
                           </div>
-                          <h3 className="break-words font-display text-sm font-semibold leading-snug text-ink-700 sm:text-base">
+                          <h2
+                            id={headingId}
+                            className="break-words font-display text-sm font-semibold leading-snug text-ink-700 sm:text-base"
+                          >
                             {n.title}
-                          </h3>
+                          </h2>
                           {n.difficulty ? (
                             <span className={cx('difficulty-badge mt-1.5 self-start sm:hidden', DIFFICULTY_CLASS[n.difficulty])}>
                               {difficultyLabels[n.difficulty]}
@@ -625,18 +671,21 @@ export function CourseGraph({
                             <span aria-hidden="true">⏳</span>
                             {comingSoonLabel}
                           </p>
-                        </div>
+                          {prereqText ? <p className="sr-only">{prereqText}</p> : null}
+                        </article>
                       </li>
                     );
                   }
 
                   const prog = courseProgress(n.slug, n.lessonSlugs, finishedLessons, legacyCourses);
                   const isDone = prog.finished;
+                  const prereqId = prereqText ? `${idPrefix}-prereq-${n.slug}` : undefined;
                   return (
                     <li key={n.slug} className={itemClass}>
                       <a
                         ref={setRef}
                         href={n.href}
+                        aria-describedby={prereqId}
                         title={`${n.title} · ${prog.completed}/${prog.total} ${lessonsLabel}${isDone ? ` · ${finishedLabel}` : ''}`}
                         className={cx(cardClass, 'brutal-interactive group', edge, isDone && 'ring-2 ring-brand-400 ring-offset-1')}
                       >
@@ -661,9 +710,9 @@ export function CourseGraph({
                             </span>
                           ) : null}
                         </div>
-                        <h3 className="break-words font-display text-sm font-semibold leading-snug text-ink-900 group-hover:text-brand-700 sm:text-base">
+                        <h2 className="break-words font-display text-sm font-semibold leading-snug text-ink-900 group-hover:text-brand-700 sm:text-base">
                           {n.title}
-                        </h3>
+                        </h2>
                         {n.difficulty ? (
                           <span className={cx('difficulty-badge mt-1.5 self-start sm:hidden', DIFFICULTY_CLASS[n.difficulty])}>
                             {difficultyLabels[n.difficulty]}
@@ -674,6 +723,11 @@ export function CourseGraph({
                           {prog.completed}/{prog.total} {lessonsLabel}
                         </p>
                       </a>
+                      {prereqText ? (
+                        <span id={prereqId} className="sr-only">
+                          {prereqText}
+                        </span>
+                      ) : null}
                     </li>
                   );
                 })}
