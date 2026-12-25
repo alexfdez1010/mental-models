@@ -8,7 +8,7 @@ import LessonLayout from '@/layouts/LessonLayout.astro';
 import {
   getLessonEntry,
   getTopicEntry,
-  getLessonNeighbors,
+  deriveLessonNeighbors,
   getLessons,
   lessonPaths,
   getAlternates,
@@ -27,11 +27,13 @@ if (!lesson) {
   return Astro.redirect(localizePath('/catalog', lang));
 }
 
-const topic = await getTopicEntry(lang, topicSlug);
-const courseLessons = await getLessons(lang, topicSlug);
-const { Content, headings } = await render(lesson);
-const { prev, next } = await getLessonNeighbors(lang, topicSlug, lessonSlug);
-const alts = await getAlternates(`/${topicSlug}/${lessonSlug}`);
+const [topic, courseLessons, { Content, headings }, alts] = await Promise.all([
+  getTopicEntry(lang, topicSlug),
+  getLessons(lang, topicSlug),
+  render(lesson),
+  getAlternates(`/${topicSlug}/${lessonSlug}`),
+]);
+const { prev, next } = deriveLessonNeighbors(courseLessons, lessonSlug, lang);
 ---
 
 <LessonLayout
