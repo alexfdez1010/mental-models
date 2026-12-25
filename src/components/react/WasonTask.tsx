@@ -196,7 +196,7 @@ export function WasonTask({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') runTest();
                 }}
-                className="w-20 rounded-card border-2 border-ink-200 bg-surface px-2 py-1.5 text-center font-mono text-sm text-ink-900 focus:border-brand-500 focus:outline-none disabled:opacity-50"
+                className="w-20 rounded-card border-2 border-ink-200 bg-surface px-2 py-1.5 text-center font-mono text-sm text-ink-900 focus:border-brand-700 focus-ring disabled:opacity-50"
               />
             </div>
           );

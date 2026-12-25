@@ -173,7 +173,7 @@ export function Categorize({
                       onClick={() => assign(i, b)}
                       className={cx(
                         'brutal-chip px-3 py-1 text-xs font-semibold',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+                        'focus-ring',
                         selected
                           ? 'bg-brand-600 text-white'
                           : 'bg-surface text-ink-600 hover:bg-brand-50',
@@ -198,7 +198,7 @@ export function Categorize({
             disabled={!allAssigned}
             className={cx(
               'brutal-btn bg-brand-600 px-5 py-2 text-sm text-white',
-              'hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+              'hover:bg-brand-700 focus-ring',
               'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand-600',
             )}
           >
@@ -208,7 +208,7 @@ export function Categorize({
           <button
             type="button"
             onClick={reset}
-            className="brutal-btn bg-surface px-5 py-2 text-sm text-ink-700 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+            className="brutal-btn bg-surface px-5 py-2 text-sm text-ink-700 hover:bg-brand-50 focus-ring"
           >
             {retryLabel}
           </button>

@@ -264,7 +264,7 @@ export function ComparativeAdvantageExplorer({
               step={step}
               value={s.value}
               onChange={(e) => s.set(Number(e.target.value))}
-              className="mt-1 w-full accent-accent-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
+              className="mt-1 w-full accent-accent-600 focus-ring"
             />
           </label>
         ))}
