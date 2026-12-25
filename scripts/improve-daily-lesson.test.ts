@@ -7,7 +7,8 @@
 // same reason. Run with `bun test`.
 import { describe, expect, test } from 'bun:test';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -86,5 +87,89 @@ describe('improve-daily-lesson.sh', () => {
   test('supports a dry-run / analyze-only mode', () => {
     expect(src).toMatch(/--dry-run\|--analyze-only\|-n/);
     expect(src).toContain('No Claude invoked');
+  });
+
+  test('restore_clean_tree cleans all non-ignored untracked files and checks for leftover dirt', () => {
+    const fnMatch = src.match(/restore_clean_tree\(\)\s*\{[\s\S]*?\n\}/);
+    expect(fnMatch).not.toBeNull();
+    const fnBody = fnMatch![0];
+    expect(fnBody).toMatch(/git clean -f+dq\b/);
+    expect(fnBody).not.toContain('-- scripts docs');
+    expect(fnBody).not.toMatch(/git clean[^\n]*-[a-zA-Z]*[xX]/);
+    expect(fnBody).toContain('tree_dirty');
+    expect(fnBody).toContain('dump_status');
+  });
+
+  test('rollback removes out-of-scope untracked files and nested repos while preserving gitignored files', () => {
+    const runDir = mkdtempSync(join(tmpdir(), 'improve-rollback-'));
+    try {
+      const originDir = join(runDir, 'origin.git');
+      const repoDir = join(runDir, 'repo');
+      const fakeHome = join(runDir, 'fake-home');
+      const fakeBin = join(fakeHome, '.local', 'bin');
+
+      mkdirSync(fakeBin, { recursive: true });
+      mkdirSync(join(repoDir, 'scripts'), { recursive: true });
+      mkdirSync(join(repoDir, 'public'), { recursive: true });
+
+      const git = (args: string[], cwd = repoDir) => {
+        const res = spawnSync('git', args, { cwd, encoding: 'utf8' });
+        if (res.status !== 0) {
+          throw new Error(`git ${args.join(' ')} failed: ${res.stderr}`);
+        }
+        return res.stdout;
+      };
+
+      git(['init', '--bare', originDir], runDir);
+      git(['init', '-b', 'main'], repoDir);
+      git(['config', 'user.email', 'test@example.com']);
+      git(['config', 'user.name', 'Test User']);
+      writeFileSync(join(repoDir, '.gitignore'), '.daily-lesson-logs/\n.env\n');
+      writeFileSync(join(repoDir, 'public', '.gitkeep'), '');
+      copyFileSync(SCRIPT, join(repoDir, 'scripts', 'improve-daily-lesson.sh'));
+      chmodSync(join(repoDir, 'scripts', 'improve-daily-lesson.sh'), 0o755);
+      git(['add', '-A']);
+      git(['commit', '-m', 'init']);
+      git(['remote', 'add', 'origin', originDir]);
+      git(['push', '-u', 'origin', 'main']);
+
+      // Gitignored file that must survive rollback.
+      writeFileSync(join(repoDir, '.env'), 'SECRET=keep\n');
+
+      // Offline stub claude creating out-of-scope untracked file + nested git repo.
+      const claudeStub = join(fakeBin, 'claude');
+      writeFileSync(
+        claudeStub,
+        [
+          '#!/usr/bin/env bash',
+          'set -euo pipefail',
+          'printf "inert-out-of-scope-canary\\n" > public/canary-out-of-scope.txt',
+          'mkdir -p public/rogue-nested-repo',
+          'git -C public/rogue-nested-repo init -q',
+          'printf "nested\\n" > public/rogue-nested-repo/file.txt',
+        ].join('\n') + '\n',
+      );
+      chmodSync(claudeStub, 0o755);
+
+      // Offline stub bun so `bun install --frozen-lockfile` succeeds immediately.
+      const bunStub = join(fakeBin, 'bun');
+      writeFileSync(bunStub, '#!/usr/bin/env bash\nexit 0\n');
+      chmodSync(bunStub, 0o755);
+
+      const res = spawnSync('bash', [join(repoDir, 'scripts', 'improve-daily-lesson.sh')], {
+        cwd: repoDir,
+        env: { ...process.env, HOME: fakeHome },
+        encoding: 'utf8',
+      });
+
+      expect(res.status).toBe(1);
+      expect(git(['status', '--porcelain']).trim()).toBe('');
+      expect(existsSync(join(repoDir, 'public', 'canary-out-of-scope.txt'))).toBe(false);
+      expect(existsSync(join(repoDir, 'public', 'rogue-nested-repo'))).toBe(false);
+      expect(existsSync(join(repoDir, '.env'))).toBe(true);
+      expect(existsSync(join(repoDir, '.daily-lesson-logs'))).toBe(true);
+    } finally {
+      rmSync(runDir, { recursive: true, force: true });
+    }
   });
 });
