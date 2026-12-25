@@ -179,7 +179,7 @@ export function AvailabilityGauge({
       <button
         type="button"
         onClick={() => setRevealed((r) => !r)}
-        className="mt-5 inline-flex items-center gap-2 rounded-pill bg-ink-900 px-4 py-2 font-display text-sm font-semibold text-surface shadow-soft transition hover:bg-ink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+        className="mt-5 inline-flex items-center gap-2 rounded-pill bg-ink-900 px-4 py-2 font-display text-sm font-semibold text-surface shadow-soft transition hover:bg-ink-700 focus-ring"
       >
         {revealed ? hideLabel : revealLabel}
       </button>

@@ -239,7 +239,7 @@ export function Quiz({
           <button
             type="button"
             onClick={restart}
-            className="brutal-btn mt-5 bg-brand-600 px-5 py-2 text-sm text-white hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+            className="brutal-btn mt-5 bg-brand-600 px-5 py-2 text-sm text-white hover:bg-brand-700 focus-ring"
           >
             {restartLabel}
           </button>
@@ -266,7 +266,7 @@ export function Quiz({
               disabled={current === 0}
               className={cx(
                 'brutal-btn bg-surface px-4 py-2 text-sm text-ink-700',
-                'hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+                'hover:bg-brand-50 focus-ring',
                 'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface',
               )}
             >
@@ -278,7 +278,7 @@ export function Quiz({
               disabled={!answeredCurrent}
               className={cx(
                 'brutal-btn bg-brand-600 px-5 py-2 text-sm text-white',
-                'hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+                'hover:bg-brand-700 focus-ring',
                 'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand-600',
               )}
             >

@@ -341,7 +341,7 @@ export function FinalExam({
                   key={o.id}
                   className={cx(
                     'brutal group flex cursor-pointer items-center gap-3 px-4 py-3 text-sm',
-                    'focus-within:ring-2 focus-within:ring-brand-500 focus-within:ring-offset-1',
+                    'focus-within-ring',
                     isLocked && 'cursor-default',
                     st === 'neutral' &&
                       picked &&
@@ -416,7 +416,7 @@ export function FinalExam({
                 disabled={selected.size === 0}
                 className={cx(
                   'brutal-btn bg-brand-600 px-5 py-2 text-sm text-white',
-                  'hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+                  'hover:bg-brand-700 focus-ring',
                   'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand-600',
                 )}
               >
@@ -428,7 +428,7 @@ export function FinalExam({
                 onClick={advance}
                 className={cx(
                   'brutal-btn bg-brand-600 px-5 py-2 text-sm text-white',
-                  'hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+                  'hover:bg-brand-700 focus-ring',
                 )}
               >
                 {isLast ? seeResultsLabel : nextLabel}

@@ -178,7 +178,7 @@ export function FirstPrinciplesBuilder({
                 aria-pressed={on}
                 className={cx(
                   'flex w-full flex-wrap items-start justify-between gap-3 rounded-card border-2 p-3 text-left transition-colors',
-                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600',
+                  'focus-ring',
                   on
                     ? 'border-accent-500 bg-accent-300/30'
                     : 'border-ink-200 bg-surface hover:border-accent-400 hover:bg-accent-300/15',
@@ -225,7 +225,7 @@ export function FirstPrinciplesBuilder({
           type="button"
           onClick={() => setAdded(parts.map(() => true))}
           disabled={allIn}
-          className="brutal-btn bg-accent-500 px-4 py-2 text-sm text-ink-900 disabled:cursor-default disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
+          className="brutal-btn bg-accent-500 px-4 py-2 text-sm text-ink-900 disabled:cursor-default disabled:opacity-50 focus-ring"
         >
           {revealAllLabel}
         </button>
@@ -233,7 +233,7 @@ export function FirstPrinciplesBuilder({
           type="button"
           onClick={() => setAdded(parts.map(() => false))}
           disabled={!added.some(Boolean)}
-          className="brutal-btn bg-surface px-4 py-2 text-sm text-ink-700 disabled:cursor-default disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
+          className="brutal-btn bg-surface px-4 py-2 text-sm text-ink-700 disabled:cursor-default disabled:opacity-50 focus-ring"
         >
           {resetLabel}
         </button>

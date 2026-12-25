@@ -149,7 +149,7 @@ export function MatchConcepts({
                   aria-pressed={isActive}
                   className={cx(
                     'brutal flex w-full flex-col gap-1 px-4 py-2.5 text-left text-sm',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+                    'focus-ring',
                     !checked && 'brutal-interactive hover:bg-brand-50',
                     isActive && !checked && 'border-brand-400 bg-brand-50 ring-2 ring-brand-300',
                     showCorrect && 'border-success-400 bg-success-50',
@@ -183,7 +183,7 @@ export function MatchConcepts({
                   disabled={checked || activeTerm === null}
                   className={cx(
                     'brutal w-full px-4 py-2.5 text-left text-sm',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+                    'focus-ring',
                     'disabled:cursor-not-allowed',
                     activeTerm !== null && !checked && 'brutal-interactive hover:bg-brand-50',
                     isUsed ? 'bg-brand-50/50 text-ink-500' : 'text-ink-700',
@@ -204,7 +204,7 @@ export function MatchConcepts({
           disabled={!allAssigned}
           className={cx(
             'brutal-btn mt-4 bg-brand-600 px-5 py-2 text-sm text-white',
-            'hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+            'hover:bg-brand-700 focus-ring',
             'disabled:cursor-not-allowed disabled:opacity-50',
           )}
         >
@@ -228,7 +228,7 @@ export function MatchConcepts({
             onClick={reset}
             className={cx(
               'brutal-btn mt-3 bg-surface px-4 py-1.5 text-sm text-ink-700',
-              'hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+              'hover:text-brand-700 focus-ring',
             )}
           >
             {retryLabel}

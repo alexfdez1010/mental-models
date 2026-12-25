@@ -341,7 +341,7 @@ export function IteratedDilemma({
           <select
             value={stratB}
             onChange={(e) => setStratB(e.target.value as StrategyKey)}
-            className="mt-1 w-full rounded-card border-2 border-ink-200 bg-surface px-3 py-2 text-sm font-medium text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-500"
+            className="mt-1 w-full rounded-card border-2 border-ink-200 bg-surface px-3 py-2 text-sm font-medium text-ink-900 focus-ring"
           >
             {strategies.map((s) => (
               <option key={`${reactId}-b-${s.key}`} value={s.key}>
