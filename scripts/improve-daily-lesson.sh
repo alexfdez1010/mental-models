@@ -181,7 +181,11 @@ dump_status() { git status --porcelain | tee -a "$LOG" >&2 || true; }
 restore_clean_tree() {
   log "restoring working tree to clean start state (discarding this run's changes)"
   git reset -q --hard HEAD >>"$LOG" 2>&1 || true
-  git clean -fdq -- scripts docs >>"$LOG" 2>&1 || true
+  git clean -ffdq >>"$LOG" 2>&1 || true
+  if tree_dirty; then
+    log "WARNING: working tree is still dirty after rollback:"
+    dump_status
+  fi
 }
 
 # ---------------------------------------------------------------------------
