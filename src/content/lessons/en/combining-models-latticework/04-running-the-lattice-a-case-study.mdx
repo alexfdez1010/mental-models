@@ -11,6 +11,8 @@ import { MCQ } from '@/components/react/MCQ';
 import { Quiz } from '@/components/react/Quiz';
 import { Callout } from '@/components/react/Callout';
 import { DecisionDesk } from '@/components/react/DecisionDesk';
+import { FillBlank } from '@/components/react/FillBlank';
+import { MindMap } from '@/components/react/MindMap';
 
 You've learned the moves in the abstract: models **STACK** when they point the same way, **CHECK** when one vetoes another's blind spot, and **COMPLETE** when each explains a different slice of the same beast. Fine. But knowing the chords isn't the same as playing a song.
 
@@ -104,20 +106,27 @@ Here's the whole reading in one grid. This table *is* the lattice for this probl
 | Lens | What it sees | Leans |
 |---|---|---|
 | **Incentives** | First to withdraw is safe; late withdrawers can lose | **Run** |
-| **Game theory** | Coordination trap; "all run" is self-fulfilling | **Run (if crowd runs)** |
+| **Game theory** | Coordination trap; best move depends on whether the crowd runs or holds | **Conditional (on crowd)** |
 | **Feedback loops** | Each withdrawal weakens bank → more withdrawals | **Run** |
 | **Social proof** | Visible queue signals "smart people are leaving" | **Run** |
 | **Critical mass** | Outflows crossing the 12% liquid reserve (\$60M, or 26.7% of uninsured deposits) tip the bank | **Run (timing)** |
 | **Base rates & EV** | Insured deposits (\$80k) stay safe; uninsured excess (\$150k) flips to run above $p_{\text{fail}} = 0.89\%$ | **Hold (insured) / Trim (uninsured)** |
 | **Second-order** | If all run, the run *causes* the collapse | **Hold** |
 
-Look at the shape. Five lenses **STACK** toward *run* — and that stacking is real; it's exactly why bank runs happen and why they're so hard to stop. But two lenses — base rates and second-order thinking — **CHECK** against them, pointing the other way for reasons that are *also* real.
+Look at the shape. Four lenses (incentives, feedback loops, social proof, and critical mass) **STACK** toward *run*, while **game theory** sits on a knife-edge — conditional on what you expect the crowd to do, and tipping toward *run* once the visible queue convinces you others are running. Meanwhile, two lenses — base rates and second-order thinking — **CHECK** against that pull for reasons that are *also* real.
 
 <Callout variant="warning">
-The stacked "run" reading is not wrong — it correctly describes the local, individual incentives. But if you *only* ran the first five lenses, you'd conclude "obviously run" and miss that (a) the odds of actually losing insured money are low, and (b) your running is part of the machinery causing the collapse. A single-lens desk sprints confidently off a cliff.
+The stacked "run" reading is not wrong — it correctly describes the local, individual incentives. But if you *only* ran the stacked run-lenses (and let game theory tip with the queue), you'd conclude "obviously run" and miss that (a) the odds of actually losing insured money are low, and (b) your running is part of the machinery causing the collapse. A single-lens desk sprints confidently off a cliff.
 </Callout>
 
 The honest output isn't a tidy verdict — it's a **flagged tension**. The desk reports: *strong local pressure to run, checked by a low base rate of true loss and a second-order warning that running is self-defeating at scale.* That tension is the tragic core of the bank run: the individually rational move produces the collectively ruinous outcome. Whether *you personally* should run then depends on the details the CHECK forces you to actually look up — is your balance under the insurance limit? Is the rumour credible or vapor? — instead of just obeying the loudest lens.
+
+<FillBlank
+  client:visible
+  question="Verify the key thresholds in the bank-run lattice:"
+  text="With a 12% liquid reserve ($60M) and $225M in uninsured deposits, the bank hits its critical-mass wall once about {{26.7%|88%|5%}} of uninsured deposits withdraw. For an uninsured $150,000 balance facing a 30% haircut ($45,000 loss) and $400 withdrawal friction, moving the uninsured excess becomes positive EV as soon as failure probability exceeds {{0.89%|20%|50%}}, while {{Game theory|Incentives|Second-order thinking}} remains conditional on what you expect the crowd to do."
+  explanation="60 / 225 = 26.7% of uninsured deposits drains the 12% cash buffer; 400 / 45,000 = 0.89% is the EV break-even failure probability for Case B; and Game theory is a coordination game whose best move depends on crowd expectations."
+/>
 
 ## The decision desk, driven by you
 
@@ -135,6 +144,7 @@ Reading a table is passive. Flip the lenses yourself. Below, each lens is a swit
       poleRight: 'Join the run',
       lenses: [
         { label: 'Incentives', note: 'Whoever withdraws first is safe; late withdrawers can find the till empty. A direct personal reward to run.', pull: 0.8 },
+        { label: 'Game theory', note: 'Coordination trap: holding is best if others hold, running is best if others run. Conditional on what you expect the crowd to do.', pull: 0 },
         { label: 'Feedback loop', note: 'Every withdrawal weakens the bank and lengthens the queue, which triggers more withdrawals. It feeds on itself.', pull: 0.7 },
         { label: 'Social proof', note: 'The visible queue signals that sensible people are getting their money out, so you copy them.', pull: 0.6 },
         { label: 'Critical mass', note: 'Below a tipping point the rumour fizzles; above it the run sweeps fast, so late is dangerous.', pull: 0.5 },
@@ -145,7 +155,7 @@ Reading a table is passive. Flip the lenses yourself. Below, each lens is a swit
   ]}
 />
 
-The point of playing with it — and how to read the **pull weights** in the desk above: the four run-lenses carry pulls of `+0.8`, `+0.7`, `+0.6`, and `+0.5` (sum `+2.6`), while the two CHECK lenses carry `-0.6` and `-0.7` (sum `-1.3`). Those weights encode the *generic structural tension* facing an **uninsured** depositor (net `+1.3` lean toward running). Now plug in your personal balance sheet:
+The point of playing with it — and how to read the **pull weights** in the desk above: the four run-lenses carry pulls of `+0.8`, `+0.7`, `+0.6`, and `+0.5` (sum `+2.6`), **Game theory** sits at `0` (relevant, but conditional on what you expect the crowd to do), and the two CHECK lenses carry `-0.6` and `-0.7` (sum `-1.3`). Those weights encode the *generic structural tension* facing an **uninsured** depositor (net `+1.3` lean toward running). Now plug in your personal balance sheet:
 - If you are **Case A (\$80,000, fully insured)**, deposit insurance neutralizes the `+0.8` Incentives pull and the `+0.5` Critical-mass urgency for your own money — flipping the desk cleanly to **Hold**.
 - If you are **Case B (\$250,000, \$150,000 uninsured)**, the `+0.8` Incentives pull is real above $p_{\text{fail}} = 0.89\%$, so the calibrated action isn't panic — it's **moving only the uninsured \$150,000** while leaving the insured \$100,000 in place.
 
@@ -181,6 +191,19 @@ Confidently running the *wrong* lenses is more dangerous than running none, beca
 ### When to use it
 
 Reach for the full interrogation-and-tabulate procedure when a decision is (a) important enough to be worth ten minutes of structured thought and (b) tangled enough that one obvious lens might be missing something. Everyday, reversible, low-stakes choices don't need the whole desk — a single good model, or just moving on, is fine. Save the lattice for the decisions where being wrong is expensive *and* where the first lens that pops into your head is probably not the only one that matters.
+
+<MCQ
+  client:visible
+  allowMultiple
+  question="Which statements accurately describe how to select lenses for a brand-new situation? (Select all that apply.)"
+  options={[
+    { text: "Ask what is flowing or accumulating to surface feedback loops and stock-and-flow dynamics.", correct: true },
+    { text: "Ask who the players are and whether moves are interdependent to summon game theory.", correct: true },
+    { text: "Treat inability to tell which lenses apply as a circle-of-competence warning to defer or cap downside.", correct: true },
+    { text: "Run all two hundred models on every routine decision so no minor detail is ever overlooked." },
+  ]}
+  explanation="You retrieve lenses by interrogating the situation (discipline, players, flows, incentives, base rates, second-order effects) and watching for circle-of-competence static — never by running hundreds of models on low-stakes calls."
+/>
 
 ## A second, transfer mini-case
 
@@ -221,14 +244,14 @@ Same procedure, entirely different domain — and instead of asking "is the foun
   title="Recap: running and building a lattice"
   questions={[
     {
-      question: "In the bank-run analysis, five lenses leaned toward 'run' and two toward 'hold'. What's the right way to describe that output?",
+      question: "In the bank-run analysis, four lenses stacked toward 'run', game theory was conditional on crowd expectations, and two lenses pushed back toward 'hold'. What's the right way to describe that output?",
       options: [
-        { text: "A clear five-to-two majority vote, meaning the latticework settles the call firmly in favour of running." },
+        { text: "A clear majority vote for running, meaning the latticework settles the call firmly in favour of withdrawing." },
         { text: "A flagged tension: strong local pressure to run, checked by low insured-loss base rates and second-order risk.", correct: true },
         { text: "A broken analysis where opposite readings cancel out, showing you picked the wrong lenses for this domain." },
-        { text: "A reason to withdraw exactly five-sevenths of your savings so your action mirrors the split across models." },
+        { text: "A reason to withdraw a fixed fraction of your savings matching the exact ratio of run-lenses to hold-lenses." },
       ],
-      explanation: "Models aren't votes. The two CHECK lenses (base rates, second-order) don't lose to a headcount — they surface exactly what the stacked run-lenses miss. The honest output is a flagged tension, not a majority verdict.",
+      explanation: "Models aren't votes. The two CHECK lenses (base rates, second-order) don't lose to a headcount — they surface exactly what the stacked run-lenses miss, and game theory depends on crowd expectations. The honest output is a flagged tension, not a majority verdict.",
     },
     {
       question: "Why is the bank run described as a tragedy rather than just a mistake?",
@@ -261,6 +284,45 @@ Same procedure, entirely different domain — and instead of asking "is the foun
       explanation: "Game theory is about interdependent choices. The moment two or more agents' best moves hinge on each other, you're in a game — which is exactly what 'who are the players and does my move depend on theirs?' detects.",
     },
   ]}
+/>
+
+<MindMap
+  title="Running the lattice on a live decision"
+  caption="Interrogate the situation to summon lenses, tabulate tensions, and find the exact numeric threshold that flips the call."
+  root={{
+    label: 'Running the lattice',
+    children: [
+      {
+        label: 'Bank run lenses',
+        children: [
+          { label: '4 stack toward run: incentives, loops, social proof, critical mass' },
+          { label: '1 conditional on crowd: game theory' },
+          { label: '2 check toward hold: base rates and second-order' },
+        ],
+      },
+      {
+        label: 'Numeric flip thresholds',
+        children: [
+          { label: 'Insured $80k stays hold' },
+          { label: 'Uninsured $150k trims above 0.89% failure odds' },
+        ],
+      },
+      {
+        label: 'Selecting lenses',
+        children: [
+          { label: 'Ask discipline, players, flows, incentives, base rates, 2nd-order' },
+          { label: 'Static signals outside circle of competence' },
+        ],
+      },
+      {
+        label: 'Transfer to new cases',
+        children: [
+          { label: 'Startup offer: equity EV vs salary gap' },
+          { label: 'Name thresholds that flip no to yes' },
+        ],
+      },
+    ],
+  }}
 />
 
 ## Where this goes next
