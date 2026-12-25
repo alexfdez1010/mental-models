@@ -104,7 +104,8 @@ Everything under `src/` imports siblings with the `@` alias (`@` = `src/`):
 
 ```ts
 import { SITE } from '@/lib/site';
-import { MCQ, Quiz } from '@/components/react';
+import { MCQ } from '@/components/react/MCQ';
+import { Quiz } from '@/components/react/Quiz';
 ```
 
 Use it for **all** intra-`src` imports. Scripts under `scripts/` live outside
@@ -131,9 +132,10 @@ src/content/
 - **Lesson frontmatter:** `title`, `description`, `topic` (owning topic's id)
   (required); optional `order`, `minutes`, `updated`, `draft`, `seo`.
 
-Author bodies in MDX and import the React islands from `@/components/react`
-(`Callout`, `MCQ`, `Quiz`, `Reveal`, `FillBlank`, `MatchConcepts`, …) with a client
-directive. See **[DESIGN.md](DESIGN.md)** for the full component inventory.
+Author bodies in MDX and import each React island directly from
+`@/components/react/<Component>` (`Callout`, `MCQ`, `Quiz`, `Reveal`,
+`FillBlank`, `MatchConcepts`, …) with a client directive. See
+**[DESIGN.md](DESIGN.md)** for the full component inventory.
 
 ### 🌐 i18n (en / es)
 

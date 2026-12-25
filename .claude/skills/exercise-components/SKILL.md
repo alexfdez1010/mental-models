@@ -145,7 +145,8 @@ mistake.
 
 ## Existing components (reuse these first)
 
-Import from the barrel: `import { MCQ, Quiz } from '@/components/react';`
+Import each component directly from its module:
+`import { MCQ } from '@/components/react/MCQ';` and `import { Quiz } from '@/components/react/Quiz';`.
 
 - **`MCQ`** — single- or **multi-answer** question. Set `allowMultiple` to turn
   radios into checkboxes (multiple correct options):
@@ -278,9 +279,9 @@ Spanish label props (`checkLabel`, `retryLabel`, `explanationLabel`, plus
 
 ## Rules for ANY new reusable component
 
-1. **File + barrel.** Create `src/components/react/<Name>.tsx`; export the
-   component, its `default`, and all prop/option types from
-   `src/components/react/index.ts` (follow the existing pattern exactly).
+1. **Standalone module (no barrel).** Create `src/components/react/<Name>.tsx`;
+   export the component (and its prop/option types) directly from that file, and
+   import it via `@/components/react/<Name>` (never through a barrel).
 2. **`@` alias only**, and use the shared `cx` helper (`@/components/react/cx`)
    for class merging — never relative imports, never `clsx` ad-hoc.
 3. **Design tokens only.** Style with Tailwind token utilities
@@ -304,7 +305,12 @@ Spanish label props (`checkLabel`, `retryLabel`, `explanationLabel`, plus
 ## Wire it into a lesson
 
 ```mdx
-import { MCQ, Quiz, MatchConcepts, Categorize, FillBlank, MindMap } from '@/components/react';
+import { MCQ } from '@/components/react/MCQ';
+import { Quiz } from '@/components/react/Quiz';
+import { MatchConcepts } from '@/components/react/MatchConcepts';
+import { Categorize } from '@/components/react/Categorize';
+import { FillBlank } from '@/components/react/FillBlank';
+import { MindMap } from '@/components/react/MindMap';
 
 <MatchConcepts
   client:visible
