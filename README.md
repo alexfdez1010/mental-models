@@ -16,8 +16,7 @@
 **Mental Models** is a zero-to-expert education site about the cross-disciplinary thinking
 tools — built on a reusable, topic-agnostic skeleton. The structure: a slug-based catalog
 ordered into a learning path (the latticework), MDX content authored in two languages, a kit
-of reusable interactive React islands, SEO/Open-Graph generation, and an autonomous cron
-builder that keeps writing courses. The subject lives in one file — [`TOPIC.md`](TOPIC.md).
+of reusable interactive React islands, and SEO/Open-Graph generation. The subject lives in one file — [`TOPIC.md`](TOPIC.md).
 
 What you get out of the box:
 
@@ -28,12 +27,11 @@ What you get out of the box:
 - 🌍 **Fully bilingual** — every lesson ships an English source and a peninsular-Spanish (es-ES) twin in parity.
 - 🧩 **Reusable islands** — interactive React components you drop into MDX with one directive.
 - 🔍 **SEO + Open Graph baked in** — canonical URLs, `hreflang`, JSON-LD, and auto-generated share images.
-- 🤖 **Autonomous builder** — an optional cron job that researches, writes, validates and commits the next course.
 - ⚡ **Static & fast** — Astro static output deployed on Cloudflare Pages.
 
 The catalog is seeded with a build queue of the most important models (see
 `src/lib/upcoming.ts`) — they render as "Coming soon" nodes on the dependency graph until
-the authoring chain (or the cron builder) writes them. Author the next one with the
+the authoring chain writes them. Author the next one with the
 `mental-models-new-lesson` skill.
 
 ---
@@ -58,8 +56,7 @@ exercises → translation. See [Agents & skills](#-agents--skills).
 The subject lives in **one file**: [`TOPIC.md`](TOPIC.md). It is the single source of truth
 for *what* this site teaches — the subject, the zero-to-expert mission, the in-scope /
 out-of-scope boundaries, what each difficulty tier means *for this subject*, the tag
-taxonomy (learning paths), and the voice rules. `CLAUDE.md`, the authoring skills, and the
-autonomous cron builder all read it.
+taxonomy (learning paths), and the voice rules. `CLAUDE.md` and the authoring skills read it.
 
 You don't edit it by hand on day one — the `bootstrap-topic` skill fills it in interactively.
 After that, `TOPIC.md` is what you tweak when you want to widen scope or adjust the ladder.
@@ -161,32 +158,6 @@ Start with `anycli skills read mental-models-new-lesson` and load each guide wit
 `anycli skills read <name>` as needed. The workflow covers research
 (`mental-models-research-topic`), writing (`mental-models-lesson-copy`), animations (`mental-models-lesson-animations`),
 exercises (`mental-models-exercise-components`) and translation (`mental-models-translate-lesson`).
-
----
-
-## 🤖 Autonomous cron builder
-
-The template can build itself. Two native cron jobs (run as your local user, no CI, no git
-hooks) keep the catalog growing and the build system improving:
-
-- **Builder** — `scripts/daily-lesson.sh` builds the next course (the lowest-`order` entry
-  in `src/lib/upcoming.ts`, within the scope in `TOPIC.md`), en + es, then validates,
-  commits and pushes.
-- **Improver** — `scripts/improve-daily-lesson.sh` weekly reviews recent builder runs and
-  applies one small, evidence-based improvement to the execution system itself.
-
-Install (or update / remove) both jobs with **one idempotent command** that derives the
-repo path and flock lock name automatically — no hand-edited paths:
-
-```sh
-scripts/install-cron.sh            # install / update both jobs (idempotent)
-scripts/install-cron.sh --list     # show the lines this repo would manage
-scripts/install-cron.sh --builder  # only the builder
-scripts/install-cron.sh --remove   # remove this repo's jobs
-```
-
-Tune via `CRON_TZ`, `BUILDER_SCHEDULE`, `IMPROVER_SCHEDULE`. Full operations guide:
-**[docs/daily-lesson-automation.md](docs/daily-lesson-automation.md)**.
 
 ---
 

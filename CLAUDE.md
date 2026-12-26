@@ -140,9 +140,6 @@ src/
   lib/roadmap-meta.ts                   # Tag taxonomy (learning paths)
   pages/                                # Routes (en at root, es under /es/)
   styles/global.css                     # Design tokens (@theme) — single source of truth
-scripts/daily-lesson.sh                 # Autonomous cron builder (see docs/)
-scripts/improve-daily-lesson.sh         # Weekly self-improvement cron job
-scripts/install-cron.sh                 # One-command idempotent cron installer
 scripts/generate-og.ts                  # Playwright OG screenshotter
 public/og/                              # Generated OG PNGs (committed)
 ```
@@ -178,9 +175,6 @@ Two operations are meant to be one-liners:
 - **Graduate it to a created course** → once its topic MDX exists under
   `src/content/topics/`, **delete its entry from `upcomingCourses`**. Keep the
   planned `slug` = the eventual topic slug so graduation is clean.
-
-The daily autonomous agent builds the **lowest-`order`** entry, then removes it;
-the full agent contract lives in the header comment of `src/lib/upcoming.ts`.
 
 ## Authoring content
 

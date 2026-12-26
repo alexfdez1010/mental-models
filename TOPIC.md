@@ -1,8 +1,7 @@
 # TOPIC — the subject this site teaches
 
 > **This file is the single source of truth for *what* this site teaches.**
-> `CLAUDE.md`, the authoring skills, and the autonomous cron builder
-> (`scripts/daily-lesson.sh`) all read this file to know the subject, the
+> `CLAUDE.md` and the authoring skills read this file to know the subject, the
 > mission, and the scope.
 
 ---
