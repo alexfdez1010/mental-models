@@ -286,8 +286,9 @@ validate_and_finalize() {
 # all of that. None may launch background or detached processes.
 # ---------------------------------------------------------------------------
 PROMPT='Run one autonomous lesson-building session for this repository.
-Read TOPIC.md (the subject + scope), then CLAUDE.md and the relevant skills in
-.claude/skills, and follow them completely. The build queue is DATA in `src/lib/upcoming.ts`
+Read TOPIC.md (the subject + scope), then CLAUDE.md. Follow the guide from
+`anycli skills read mental-models-new-lesson` and load each relevant guide with
+`anycli skills read <name>`. The build queue is DATA in `src/lib/upcoming.ts`
 (the `upcomingCourses` array), NOT a markdown checklist. Implement exactly the entry with the
 LOWEST `order`, from top to bottom, including its complete English and Spanish content. Use
 that entry'\''s `buildNotes` as the brief, its `dependencies`/`tags` for catalog wiring, and

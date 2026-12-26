@@ -125,4 +125,4 @@ twin in parity. Keep the model's canonical English name in parentheses on first
 use in Spanish lessons (e.g. *"el coste de oportunidad (opportunity cost)"*) so
 the reader can follow the wider literature. If you want different/more locales,
 change `astro.config.mjs` (`i18n.locales`), `src/i18n/ui.ts`, and the
-`translate-lesson` skill.
+`mental-models-translate-lesson` skill.

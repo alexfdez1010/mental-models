@@ -309,7 +309,8 @@ and imported directly via `@/components/react/<Component>`:
 
 These are the generic building blocks every subject reuses. Author *subject-specific*
 chart/animation islands as their own files under `src/components/react/<Name>.tsx`
-and import them directly — see the `exercise-components` and `lesson-animations` skills.
+and import them directly — see the `mental-models-exercise-components` and
+`mental-models-lesson-animations` skills.
 
 
 ## Accessibility & reduced motion

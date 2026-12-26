@@ -34,7 +34,7 @@ What you get out of the box:
 The catalog is seeded with a build queue of the most important models (see
 `src/lib/upcoming.ts`) — they render as "Coming soon" nodes on the dependency graph until
 the authoring chain (or the cron builder) writes them. Author the next one with the
-`new-lesson` skill.
+`mental-models-new-lesson` skill.
 
 ---
 
@@ -48,7 +48,7 @@ bun run dev                        # → http://localhost:4321
 ```
 
 The subject is already set up (see [`TOPIC.md`](TOPIC.md)). To write the next course, run
-the **`new-lesson`** skill in Claude Code — it chains research → copy → animations →
+`anycli skills read mental-models-new-lesson` and follow the guide — it chains research → copy → animations →
 exercises → translation. See [Agents & skills](#-agents--skills).
 
 ---
@@ -156,18 +156,11 @@ so production references resolve to real static assets.
 
 ## 🤖 Agents & skills
 
-This repo is **agent-friendly**. The same authoring know-how is available to every
-assistant:
-
-- 🟣 `CLAUDE.md` — project guide for Claude Code (also exposed as `Agents.md`, a symlink).
-- 🧠 `.claude/skills/` — Claude Code skills:
-  - `research-topic` → `new-lesson` → (`lesson-copy`, `lesson-animations`,
-    `exercise-components`, `translate-lesson`) — the end-to-end authoring chain.
-- 💎 `.agents/skills/` — the same skills exposed for agent-agnostic tooling
-  (a symlink to `.claude/skills`, so the two never drift).
-
-The authoring skills chain end-to-end: **research → copy → animations → exercises →
-translate**, orchestrated by `new-lesson`.
+Read `CLAUDE.md` (also available as `AGENTS.md`) for project conventions.
+Start with `anycli skills read mental-models-new-lesson` and load each guide with
+`anycli skills read <name>` as needed. The workflow covers research
+(`mental-models-research-topic`), writing (`mental-models-lesson-copy`), animations (`mental-models-lesson-animations`),
+exercises (`mental-models-exercise-components`) and translation (`mental-models-translate-lesson`).
 
 ---
 

@@ -43,7 +43,7 @@ sequentially — it's much faster.
 - Reserve sequential work for genuinely dependent steps (research → write →
   translate). Translation depends on the finished source; everything upstream of it
   can parallelize.
-- Each Spanish twin is **es-ES (Spain / Castilian)** — see `translate-lesson`.
+- Each Spanish twin is **es-ES (Spain / Castilian)** — see `mental-models-translate-lesson`.
 
 ## 📚 Go exhaustive — depth is the default for lessons
 
@@ -67,12 +67,12 @@ artifact, not a summary — err on the side of *too much* over *too little*.
 - **Vary the questions, not just the components.** Across a question set, mix the
   *type of ask* (numeric, scenario, which-is-true, spot-the-trap, definition,
   comparison, cause→effect), the *stem wording*, and the difficulty. If two
-  questions feel interchangeable, rewrite one. See `exercise-components`.
+  questions feel interchangeable, rewrite one. See `mental-models-exercise-components`.
 - **Final exams use the `FinalExam` island, presented directly.** A course's
   `final-exam` lesson is a graded, **irreversible** run on a 20–30 MCQ pool: one
   question at a time, submitting locks the answer for good (no Back, no retry, no
-  Restart), and the pass/fail score shows only at the end. See `new-lesson` /
-  `exercise-components`.
+  Restart), and the pass/fail score shows only at the end. See `mental-models-new-lesson` /
+  `mental-models-exercise-components`.
 - **Parallelize the depth**: fan one agent per chart component, per section
   draft, and per locale so going deep doesn't mean going slow.
 
@@ -200,15 +200,15 @@ and set frontmatter (see schema in `src/content.config.ts`):
   as a barrel — `bun run check` rejects it so Astro splits each island into its own chunk.
   In Spanish lessons pass the Spanish label props (e.g. `checkLabel`, `scoreLabel`).
 
-The **`/new-lesson` skill** scaffolds a topic or lesson end-to-end — prefer it.
-It chains the project skill suite:
+Use `anycli skills read mental-models-new-lesson` to scaffold a topic or lesson end-to-end.
+Load each of the following guides with `anycli skills read <name>` as needed.
 
-- **`research-topic`** — research + sourced outline **before** writing (run first).
-- **`lesson-copy`** — fun, witty, analogy-driven voice without losing accuracy.
-- **`lesson-animations`** — at least one animation that *teaches* the core idea.
-- **`exercise-components`** — build/reuse interactive exercises (multi-answer
+- **`mental-models-research-topic`** — research + sourced outline **before** writing (run first).
+- **`mental-models-lesson-copy`** — fun, witty, analogy-driven voice without losing accuracy.
+- **`mental-models-lesson-animations`** — at least one animation that *teaches* the core idea.
+- **`mental-models-exercise-components`** — build/reuse interactive exercises (multi-answer
   `MCQ`, `Quiz`, `MatchConcepts`, `Categorize`) as proper components.
-- **`translate-lesson`** — keep the en/es twins in parity.
+- **`mental-models-translate-lesson`** — keep the en/es twins in parity.
 
 And, once, to adopt the template:
 
