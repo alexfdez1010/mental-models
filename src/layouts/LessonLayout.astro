@@ -3,12 +3,13 @@
  * LessonLayout.astro — wraps a single rendered lesson.
  * Renders breadcrumbs, an article header (title + meta), a two-column body
  * with the prose on the left and a sticky table-of-contents on the right,
- * and a prev/next pager. Builds Article/Course JSON-LD from props.
+ * and a prev/next pager. Builds the lesson's JSON-LD from props.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import { LessonComplete } from '@/components/react/LessonComplete';
-import { SITE } from '@/lib/site';
+import { breadcrumbJsonLd, lessonJsonLd, lessonTitle } from '@/lib/seo';
+import { versionedOgImagePath } from '@/lib/og-image';
 import { useTranslations, localizePath, type Lang } from '@/i18n/utils';
 
 interface Props {
@@ -24,6 +25,8 @@ interface Props {
   image?: string;
   keywords?: string[];
   noindex?: boolean;
+  /** Load the KaTeX stylesheet. */
+  math?: boolean;
   alternates?: { lang: string; href: string }[];
   prev?: { title: string; href: string } | null;
   next?: { title: string; href: string } | null;
@@ -44,6 +47,7 @@ const {
   image,
   keywords,
   noindex,
+  math,
   alternates,
   prev,
   next,
@@ -66,40 +70,31 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const dateFmt = new Intl.DateTimeFormat(lang, { dateStyle: 'medium' });
 const updatedLabel = updated ? dateFmt.format(updated) : undefined;
 
-const canonical = new URL(lessonHref, Astro.site ?? Astro.url.origin).href;
+const origin = Astro.site ?? Astro.url.origin;
+const lessonNumber = courseLessonSlugs.indexOf(lessonSlug) + 1;
 
-// Article + breadcrumb structured data.
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description,
-    author: { '@type': 'Organization', name: SITE.author },
-    publisher: { '@type': 'Organization', name: SITE.name },
-    mainEntityOfPage: canonical,
-    ...(updated ? { dateModified: updated.toISOString() } : {}),
-    isPartOf: {
-      '@type': 'Course',
-      name: topicTitle,
-      url: new URL(topicHref, Astro.site ?? Astro.url.origin).href,
+  lessonJsonLd(
+    {
+      title,
+      description,
+      href: lessonHref,
+      image: image ?? versionedOgImagePath(Astro.url.pathname),
+      lang,
+      topicTitle,
+      topicHref,
+      minutes,
+      updated,
     },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((c, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: c.label,
-      ...(c.href ? { item: new URL(c.href, Astro.site ?? Astro.url.origin).href } : {}),
-    })),
-  },
+    origin,
+  ),
+  breadcrumbJsonLd(crumbs, origin),
 ];
 ---
 
 <BaseLayout
   title={title}
+  fullTitle={lessonTitle(title, topicTitle, `${t('lesson.label')} ${lessonNumber}`)}
   description={description}
   type="article"
   lang={lang}
@@ -107,6 +102,7 @@ const jsonLd = [
   image={image}
   keywords={keywords}
   noindex={noindex}
+  math={math}
   modifiedTime={updated?.toISOString()}
   jsonLd={jsonLd}
   mainClass="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6"
@@ -114,7 +110,7 @@ const jsonLd = [
   <Breadcrumbs items={crumbs} />
 
   <!-- Article header -->
-  <header class="mt-6 max-w-3xl animate-fade-up">
+  <header class="mt-6 max-w-3xl animate-rise">
     <p class="text-sm font-medium text-brand-700">
       <a href={topicHref} class="hover:underline">{topicTitle}</a>
     </p>
@@ -133,7 +129,7 @@ const jsonLd = [
           </span>
         )
       }
-      {updatedLabel && <span>{t('lesson.updated')} {updatedLabel}</span>}
+      {updated && <span>{t('lesson.updated')} <time datetime={updated.toISOString().slice(0, 10)}>{updatedLabel}</time></span>}
     </div>
   </header>
 

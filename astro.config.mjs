@@ -7,10 +7,14 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { rehypeHasMath } from './src/lib/rehype-has-math.ts';
+import { readLastmod } from './scripts/lastmod.ts';
 
 // Canonical production origin. Override per-environment with PUBLIC_SITE_URL
 // (Cloudflare Pages). Drives sitemap, canonical tags and OG URLs.
 const SITE = process.env.PUBLIC_SITE_URL ?? 'https://mental-models.alejandrofernandezcamello.me';
+
+const lastmod = readLastmod();
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,21 +37,27 @@ export default defineConfig({
   },
   // LaTeX math in MDX: `$inline$` and `$$block$$` are parsed by remark-math and
   // rendered to HTML by rehype-katex. MDX uses the same unified processor.
-  // KaTeX stylesheet is imported globally in src/styles/global.css.
+  // rehypeHasMath flags those pages so only they load the KaTeX stylesheet.
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, rehypeHasMath],
     }),
   },
+  // Fetch a page when its link is hovered or focused, so navigation feels instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     react(),
     mdx(),
     sitemap({
       i18n: {
         defaultLocale: 'en',
-        locales: { en: 'en-US', es: 'es-ES' },
+        locales: { en: 'en', es: 'es' },
       },
+      serialize: (item) => ({
+        ...item,
+        lastmod: lastmod.get(new URL(item.url).pathname.replace(/(.)\/$/, '$1')),
+      }),
     }),
   ],
   vite: {

@@ -1,11 +1,11 @@
 /**
  * Global site metadata. Single source of truth for SEO defaults, branding
- * and social handles. Imported by the SEO component, layouts and OG tooling.
+ * and authorship. Imported by the SEO component, layouts and OG tooling.
  *
  * ── TEMPLATE NOTE ──────────────────────────────────────────────────────────
  * These values describe *your* learning site. Edit them once when you adopt the
  * template (the `bootstrap-topic` skill does this for you): set the brand
- * `name`, the social handle, and the tagline so they reflect the subject you
+ * `name`, the author, and the tagline so they reflect the subject you
  * are teaching. The canonical domain itself lives in `PUBLIC_SITE_URL`
  * (`.env` / Cloudflare Pages) and `astro.config.mjs`, not here.
  */
@@ -16,13 +16,14 @@ export const SITE = {
     page ? `${page} — Mental Models` : 'Mental Models — Think better, from zero to expert',
   description:
     'Free, interactive, animated lessons on mental models — the thinking tools great decision-makers use. Build a latticework from zero to expert: read, visualize, and test yourself with built-in exercises. In English and Spanish.',
-  /** Fallback locale for og:locale / html lang. */
-  locale: 'en_US',
+  /** Fallback BCP47 locale; Seo.astro derives og:locale from it. */
+  locale: 'en-US',
   lang: 'en',
   /** Default share image when a page has none. Generated into /public/og. */
   defaultOgImage: '/og/default.png',
-  twitter: '@mentalmodels',
-  author: 'Mental Models',
+  author: 'Alejandro Fernández Camello',
+  authorUrl: 'https://alejandrofernandezcamello.me',
+  authorGithub: 'https://github.com/alexfdez1010',
   themeColor: '#b96c2c',
 } as const;
 

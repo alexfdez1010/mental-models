@@ -5,8 +5,11 @@
  */
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseLinks from '@/components/ui/CourseLinks.astro';
 import { CourseComplete } from '@/components/react/CourseComplete';
-import { getLessons, getTopicEntry, topicPaths, getTopicAlternates } from '@/lib/content';
+import { getLessons, getTopicEntry, topicPaths, getTopicAlternates, getTopics } from '@/lib/content';
+import { breadcrumbJsonLd, courseJsonLd } from '@/lib/seo';
+import { versionedOgImagePath } from '@/lib/og-image';
 import { useTranslations, localizePath } from '@/i18n/utils';
 
 export async function getStaticPaths() {
@@ -22,11 +25,53 @@ if (!topic) {
   return Astro.redirect(localizePath('/catalog', lang));
 }
 
-const [{ Content }, lessons, alts] = await Promise.all([
+const [{ Content, remarkPluginFrontmatter }, lessons, alts, topics] = await Promise.all([
   render(topic),
   getLessons(lang, topicSlug),
   getTopicAlternates(`/${topicSlug}`),
+  getTopics(lang),
 ]);
+
+const toLink = (tp: (typeof topics)[number]) => ({
+  title: tp.entry.data.title,
+  href: localizePath(`/${tp.slug}`, lang),
+});
+const prerequisites = topics.filter((tp) => topic.data.dependencies.includes(tp.slug)).map(toLink);
+const nextCourses = topics.filter((tp) => tp.entry.data.dependencies.includes(topicSlug)).map(toLink);
+const updated = lessons
+  .flatMap((l) => l.entry.data.updated ?? [])
+  .sort((a, b) => b.getTime() - a.getTime())[0];
+
+const origin = Astro.site ?? Astro.url.origin;
+const href = localizePath(`/${topicSlug}`, lang);
+const jsonLd = [
+  courseJsonLd(
+    {
+      title: topic.data.title,
+      description: topic.data.description,
+      href,
+      image: versionedOgImagePath(Astro.url.pathname),
+      lang,
+      difficulty: topic.data.difficulty,
+      tags: topic.data.tags,
+      updated,
+      lessons: lessons.map((l) => ({
+        title: l.entry.data.title,
+        href: localizePath(`/${l.topicSlug}/${l.lessonSlug}`, lang),
+      })),
+      prerequisites,
+    },
+    origin,
+  ),
+  breadcrumbJsonLd(
+    [
+      { label: t('nav.home'), href: localizePath('/', lang) },
+      { label: t('nav.catalog'), href: localizePath('/catalog', lang) },
+      { label: topic.data.title },
+    ],
+    origin,
+  ),
+];
 ---
 
 <BaseLayout
@@ -36,9 +81,11 @@ const [{ Content }, lessons, alts] = await Promise.all([
   alternates={alts}
   keywords={topic.data.seo.keywords}
   noindex={topic.data.seo.noindex}
+  math={Boolean(remarkPluginFrontmatter.hasMath)}
+  jsonLd={jsonLd}
   mainClass="mx-auto w-full max-w-4xl px-4 pb-20 pt-10 sm:px-6"
 >
-  <header class="animate-fade-up">
+  <header class="animate-rise">
     <span class="grid h-14 w-14 place-items-center rounded-card bg-brand-100 text-3xl">
       {topic.data.icon}
     </span>
@@ -95,6 +142,13 @@ const [{ Content }, lessons, alts] = await Promise.all([
       )
     }
   </section>
+
+  <CourseLinks
+    groups={[
+      { label: t('course.prerequisites'), courses: prerequisites },
+      { label: t('course.next'), courses: nextCourses },
+    ]}
+  />
 
   {
     lessons.length > 0 && (
