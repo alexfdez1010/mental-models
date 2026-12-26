@@ -29,10 +29,7 @@ What you get out of the box:
 - 🔍 **SEO + Open Graph baked in** — canonical URLs, `hreflang`, JSON-LD, and auto-generated share images.
 - ⚡ **Static & fast** — Astro static output deployed on Cloudflare Pages.
 
-The catalog is seeded with a build queue of the most important models (see
-`src/lib/upcoming.ts`) — they render as "Coming soon" nodes on the dependency graph until
-the authoring chain writes them. Author the next one with the
-`mental-models-new-lesson` skill.
+Author the next course with the `mental-models-new-lesson` skill.
 
 ---
 

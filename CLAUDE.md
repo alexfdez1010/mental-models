@@ -13,7 +13,7 @@ This is a **topic-agnostic template**: the same machine that powered a finance s
 subject, the zero-to-expert mission, the scope, the tag taxonomy and the voice. Read it before
 doing anything else; every authoring decision serves the arc it describes. If `TOPIC.md` still
 contains placeholder text, the site has not been adopted yet — run the **`bootstrap-topic`**
-skill (it interactively sets the subject, design accent, starter build queue, and example
+skill (it interactively sets the subject, design accent, and example
 content, then deletes itself).
 
 The mission, generically, is always the same shape:
@@ -136,7 +136,6 @@ src/
   layouts/BaseLayout.astro, LessonLayout.astro
   lib/site.ts                           # Brand name, social handle, SEO defaults
   lib/content.ts, lib/og.ts, lib/catalog.ts, lib/progress.ts
-  lib/upcoming.ts                       # Build queue (planned, unbuilt courses)
   lib/roadmap-meta.ts                   # Tag taxonomy (learning paths)
   pages/                                # Routes (en at root, es under /es/)
   styles/global.css                     # Design tokens (@theme) — single source of truth
@@ -155,26 +154,6 @@ English is the default locale served at the root (`/catalog`); Spanish is prefix
 - Build links with `localizePath('/catalog', lang)` — pass **bare** paths (no locale prefix).
 - Every page passes `lang` + `alternates` to the layout so `hreflang` and the header
   language switcher work. Use `src/lib/content.ts` helpers for content-page alternates.
-
-## Build queue — planned courses (`src/lib/upcoming.ts`)
-
-"What gets built next" is **data**, not a markdown checklist. The queue of
-planned-but-unbuilt courses lives in **`src/lib/upcoming.ts`** as the
-`upcomingCourses` array (pure data — no `astro:content` imports, safe to import
-anywhere). The site renders it for free:
-
-- **Catalog graph** — appended as dimmed, non-clickable **"Coming soon"** nodes,
-  wired into the ladder by their `dependencies` just like built courses.
-- **`/upcoming` page** (en + `/es/upcoming`) — a dedicated card list in build order.
-
-Two operations are meant to be one-liners:
-
-- **Add a planned course** → append an `UpcomingCourse` (slug, icon, difficulty,
-  order, bilingual `title`/`description`, `dependencies`, `tags`, free-text
-  `buildNotes`). It shows up everywhere immediately.
-- **Graduate it to a created course** → once its topic MDX exists under
-  `src/content/topics/`, **delete its entry from `upcomingCourses`**. Keep the
-  planned `slug` = the eventual topic slug so graduation is clean.
 
 ## Authoring content
 
@@ -206,8 +185,7 @@ Load each of the following guides with `anycli skills read <name>` as needed.
 
 And, once, to adopt the template:
 
-- **`bootstrap-topic`** — set the subject, mission, design accent, starter build
-  queue, and clear the example content; then it deletes itself.
+- **`bootstrap-topic`** — set the subject, mission, design accent, and clear the example content; then it deletes itself.
 
 ## Design system
 
